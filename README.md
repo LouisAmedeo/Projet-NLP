@@ -32,3 +32,56 @@ Les instructions d'installation et d'utilisation seront complétées au fil de l
   - **fastText** : moyenne de vecteurs de mots, qui comprend les synonymes mais pas le contexte ni la négation.
 - `scripts/download_fasttext.py` : téléchargement des vecteurs fastText (~500 Mo, facultatif).
 - Tests : `pytest tests/test_encoders.py tests/test_fasttext.py`. Les tests SBERT sont marqués `slow` (chargement du modèle) : `pytest -m "not slow"` pour les ignorer.
+
+## Scoring et pipeline (Othmane)
+
+
+Cette partie constitue le moteur de matching de SkillMatch. Elle exploite les données prétraitées et les représentations vectorielles pour analyser la correspondance entre le profil d'un candidat et les métiers du référentiel.
+
+### Scoring — `src/skillmatch/scoring.py`
+
+Calcul des scores de correspondance entre les compétences exprimées par le candidat et celles attendues pour chaque métier.
+
+Le scoring permet notamment :
+- De mesurer la similarité entre les expériences du candidat et les compétences recherchées.
+- D'évaluer la couverture des compétences.
+- De comparer les différents métiers.
+- De produire des scores exploitables par le moteur de recommandation.
+
+### Pipeline de matching — `src/skillmatch/matcher.py`
+
+Orchestration du processus complet de matching grâce à la classe `SkillMatcher`.
+
+Elle coordonne les différentes étapes :
+- Récupération et traitement du profil candidat.
+- Encodage des textes.
+- Calcul des correspondances.
+- Classement des métiers les plus adaptés.
+- Production des résultats d'analyse.
+
+### Explications — `src/skillmatch/explanations.py`
+
+Génération d'explications permettant de comprendre les résultats du matching.
+
+L'objectif est de rendre les recommandations interprétables en mettant en évidence les correspondances entre les expériences du candidat et les compétences associées aux métiers recommandés.
+
+### Visualisation — `src/skillmatch/visualization.py`
+
+Représentation graphique des résultats afin de faciliter leur interprétation.
+
+Les visualisations permettent notamment de mieux comprendre les scores et la couverture des compétences.
+
+### Stockage — `src/skillmatch/storage.py`
+
+Gestion de la sauvegarde et du chargement des données et des résultats du matching.
+
+### Données et tests
+
+- `data/demo_profiles.json` : profils de démonstration.
+- `tests/test_scoring.py` : tests du calcul des scores.
+- `tests/test_matcher.py` : tests du pipeline de matching.
+- `tests/conftest.py` : configuration et fixtures partagées pour les tests.
+
+Tests :
+```bash
+python -m pytest tests/test_scoring.py tests/test_matcher.py
