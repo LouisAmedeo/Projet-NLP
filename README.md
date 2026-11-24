@@ -95,3 +95,24 @@ python -m pytest tests/test_scoring.py tests/test_matcher.py
 - Résultat clé (`docs/EVALUATION.md`, §3) : sur les paraphrases, SBERT retrouve la bonne compétence avec un MRR de 0,58, contre 0,22 pour TF-IDF, qui ne trouve aucun mot commun pour 51 phrases sur 120.
 - Tests : `pytest tests/test_evaluation.py`.
 - Couverture des tests : `pytest --cov=skillmatch --cov-report=term-missing`.
+
+## Bonus LLM/RAG (Antoine)
+
+Le moteur NLP reste la seule source de vérité : le LLM ne calcule aucun score, il rédige une explication à partir des faits produits par le moteur, et tout texte est vérifié avant d'être affiché.
+
+- `src/skillmatch/rag.py` : index du référentiel (blocs, compétences, métiers découpés en passages), recherche vectorielle avec FAISS, ou NumPy si FAISS est absent.
+- `src/skillmatch/llm.py` :
+  - **explication d'une recommandation** (bonus A) et **questions/réponses sur le référentiel** (bonus C) ;
+  - **contrat de citation** : le LLM cite `[C11]`, `[J03]`, `[P2]`, et le code remplace ces marqueurs par les vrais noms, scores et citations ;
+  - **vérification déterministe** : identifiants connus, aucun nombre inventé, métier nommé ;
+  - **repli automatique** sur l'explication à base de règles si le LLM est absent ou si sa réponse est rejetée.
+- **Fournisseur du LLM**, choisi par variables d'environnement :
+  - **API DeepSeek** : copier `.env.example` en `.env` et y mettre `DEEPSEEK_API_KEY=…`. L'URL `https://api.deepseek.com` et le modèle `deepseek-chat` sont alors utilisés par défaut. `.env` est ignoré par Git, et la clé n'apparaît jamais dans les journaux ni dans l'interface.
+  - **Serveur local** compatible OpenAI (Ollama, llama.cpp) : `SKILLMATCH_LLM_URL` et `SKILLMATCH_LLM_MODEL`.
+  - **Sans LLM** : tout fonctionne avec les explications à base de règles.
+- Confidentialité : avec l'API DeepSeek, le profil du candidat (phrases et scores) est envoyé à un service externe. Un serveur local évite cet envoi.
+- `scripts/banc_llm.py` : banc d'essai sur les 12 profils de démonstration et 4 questions. Il régénère `docs/BONUS_LLM.md` (taux d'acceptation, textes produits).
+- Tests (aucun appel réseau : faux LLM et faux serveur HTTP) :
+```bash
+python -m pytest tests/test_llm_rag.py tests/test_llm_client.py
+```
