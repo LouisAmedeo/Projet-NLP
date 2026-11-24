@@ -1,0 +1,46 @@
+{
+  "education_levels": ["Bac+2", "Bac+3 (Licence / Bachelor)", "Bac+5 (Master / Ingénieur)", "Doctorat", "Autre"],
+  "experience_levels": ["Aucune expérience", "Moins d'un an (stages)", "1 à 3 ans", "3 à 5 ans", "Plus de 5 ans"],
+  "open_questions": [
+    {
+      "question_id": "q_experience",
+      "text": "Décrivez vos expériences professionnelles (stages, alternance, emplois) en lien avec la data ou l'IA.",
+      "help": "Missions, contexte, ce que vous avez réellement fait. Exemple : « En stage, j'ai automatisé le reporting mensuel des ventes… »",
+      "purpose": "skills"
+    },
+    {
+      "question_id": "q_projects",
+      "text": "Décrivez un ou deux projets techniques (académiques ou personnels) dont vous êtes fier : objectif, méthodes, résultats.",
+      "help": "Plus vous décrivez les méthodes employées, plus l'analyse sémantique est précise.",
+      "purpose": "skills"
+    },
+    {
+      "question_id": "q_tools",
+      "text": "Quels outils, langages ou technologies utilisez-vous, et pour quoi faire ?",
+      "help": "Exemple : « J'utilise Python et pandas pour préparer mes données, et Docker pour livrer mes applications. »",
+      "purpose": "skills"
+    },
+    {
+      "question_id": "q_soft",
+      "text": "Comment travaillez-vous en équipe et comment présentez-vous vos résultats ?",
+      "help": "Organisation, méthodes de travail, échanges avec des interlocuteurs non techniques…",
+      "purpose": "skills"
+    },
+    {
+      "question_id": "q_aspiration",
+      "text": "Quel type de missions aimeriez-vous réaliser dans votre futur poste ?",
+      "help": "Cette réponse décrit vos envies, pas vos compétences : elle sert à mesurer votre affinité avec chaque métier.",
+      "purpose": "interests"
+    }
+  ],
+  "guided_questions": [
+    {"question_id": "g_tokenization", "text": "Avez-vous déjà utilisé des techniques de tokenisation ou de lemmatisation ?", "competency_ids": ["C21"]},
+    {"question_id": "g_supervised", "text": "Avez-vous déjà entraîné un modèle de classification ou de régression ?", "competency_ids": ["C11"]},
+    {"question_id": "g_finetuning", "text": "Avez-vous déjà fine-tuné un modèle pré-entraîné ?", "competency_ids": ["C19"]},
+    {"question_id": "g_deployment", "text": "Avez-vous déjà mis un modèle en production (API, traitement par lots) ?", "competency_ids": ["C31"]},
+    {"question_id": "g_pipeline", "text": "Avez-vous déjà construit un pipeline de données automatisé ?", "competency_ids": ["C26"]},
+    {"question_id": "g_stats_test", "text": "Avez-vous déjà réalisé un test statistique ou un test A/B ?", "competency_ids": ["C06", "C08"]},
+    {"question_id": "g_dashboard", "text": "Avez-vous déjà conçu un tableau de bord pour un client ou un manager ?", "competency_ids": ["C03"]},
+    {"question_id": "g_project_lead", "text": "Avez-vous déjà piloté un projet ou animé une équipe ?", "competency_ids": ["C36", "C39"]}
+  ]
+}

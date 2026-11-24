@@ -15,3 +15,11 @@ SkillMatch collecte, au moyen d'un questionnaire, le parcours d'un candidat **en
 
 Une branche et une pull request par partie, relue par au moins un autre membre avant fusion dans `main`.
 Les instructions d'installation et d'utilisation seront complétées au fil de l'intégration.
+
+## Données, modèles et prétraitement (Arthur)
+
+- `data/reference/` : le référentiel en CSV/JSON (8 blocs, 40 compétences, 12 métiers, outils, questionnaire), modifiable sans toucher au code. Détail dans `docs/DONNEES.md`, besoins de départ dans `docs/ANALYSE_EXIGENCES.md`.
+- `src/skillmatch/schemas.py` : les objets partagés (référentiel, réponses d'un utilisateur, résultat d'analyse) ; `config.py` : chemins et paramètres de scoring.
+- `src/skillmatch/data_loader.py` : lecture du référentiel et vérification de sa cohérence (un identifiant inconnu lève une `DataValidationError`).
+- `src/skillmatch/preprocessing.py` : nettoyage, découpage en phrases (jamais plus de 40 mots, emojis seuls ignorés) et règles de polarité (négation, intention).
+- Tests : `pytest tests/test_schemas.py tests/test_data_loader.py tests/test_preprocessing.py`.

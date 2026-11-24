@@ -1,0 +1,41 @@
+competency_id,name,description,block_id,keywords
+C01,Nettoyage et préparation des données,"Nettoyer, transformer et préparer des jeux de données : traitement des valeurs manquantes, des doublons, des valeurs aberrantes et des formats incohérents.",B01,data cleaning;préparation;valeurs manquantes;pandas
+C02,Requêtage SQL,"Écrire des requêtes SQL pour extraire, joindre, filtrer et agréger des données stockées dans des bases relationnelles.",B01,SQL;requêtes;jointures;PostgreSQL;MySQL
+C03,Visualisation et tableaux de bord,"Concevoir des graphiques et des tableaux de bord interactifs (Power BI, Tableau, Plotly) pour suivre des indicateurs.",B01,dashboard;Power BI;Tableau;data visualization;reporting
+C04,Programmation Python pour la donnée,"Programmer en Python avec pandas et NumPy pour manipuler, analyser et automatiser le traitement de données.",B01,Python;pandas;NumPy;scripts;notebooks
+C05,Analyse exploratoire et indicateurs métier,"Mener une analyse exploratoire, définir des indicateurs de performance (KPI) et en tirer des recommandations pour le métier.",B01,EDA;KPI;analyse exploratoire;insights
+C06,Statistiques descriptives et inférentielles,"Calculer des statistiques descriptives, estimer des intervalles de confiance et réaliser des tests d'hypothèses.",B02,statistiques;tests d'hypothèses;p-value;intervalle de confiance
+C07,Probabilités et modélisation statistique,"Modéliser des phénomènes avec des lois de probabilité, la régression linéaire ou logistique et l'inférence bayésienne.",B02,probabilités;régression;bayésien;modèle statistique
+C08,Expérimentation et tests A/B,"Concevoir et analyser des expériences contrôlées et des tests A/B pour mesurer l'impact d'une action ou d'une fonctionnalité.",B02,A/B testing;expérimentation;échantillonnage
+C09,Séries temporelles et prévision,"Analyser des séries temporelles et produire des prévisions de ventes ou de demande (ARIMA, Prophet, lissage exponentiel).",B02,séries temporelles;forecasting;ARIMA;prévision
+C10,Algèbre linéaire et optimisation,"Maîtriser l'algèbre linéaire, le calcul matriciel et les méthodes d'optimisation comme la descente de gradient.",B02,algèbre linéaire;matrices;optimisation;gradient
+C11,Apprentissage supervisé,"Entraîner des modèles de classification et de régression : arbres de décision, forêts aléatoires, gradient boosting, SVM.",B03,classification;régression;random forest;XGBoost;SVM
+C12,Apprentissage non supervisé,"Segmenter et explorer des données par clustering (k-means, DBSCAN) et réduction de dimension (ACP, t-SNE).",B03,clustering;k-means;segmentation;ACP;PCA
+C13,Feature engineering,"Créer, encoder, normaliser et sélectionner des variables explicatives pertinentes pour améliorer les performances d'un modèle.",B03,feature engineering;encodage;sélection de variables
+C14,Évaluation et validation de modèles,"Évaluer des modèles par validation croisée avec des métriques adaptées (précision, rappel, F1, AUC, RMSE) et détecter le surapprentissage.",B03,validation croisée;métriques;F1;AUC;overfitting
+C15,Pipelines ML avec scikit-learn,"Construire des pipelines d'apprentissage automatique reproductibles avec scikit-learn et optimiser les hyperparamètres.",B03,scikit-learn;pipeline;hyperparamètres;grid search
+C16,Réseaux de neurones,"Concevoir et entraîner des réseaux de neurones profonds : perceptron multicouche, rétropropagation, fonctions d'activation, régularisation.",B04,réseaux de neurones;deep learning;MLP;backpropagation
+C17,Frameworks de deep learning,"Implémenter et entraîner des modèles profonds avec PyTorch ou TensorFlow/Keras, y compris sur GPU.",B04,PyTorch;TensorFlow;Keras;GPU
+C18,Vision par ordinateur,"Traiter des images avec des réseaux convolutifs (CNN) pour la classification, la détection d'objets ou la segmentation.",B04,computer vision;CNN;détection d'objets;OpenCV;YOLO
+C19,Transfer learning et fine-tuning,"Réutiliser des modèles pré-entraînés et les adapter par fine-tuning à une nouvelle tâche avec peu de données annotées.",B04,transfer learning;fine-tuning;modèle pré-entraîné
+C20,Recherche et état de l'art en IA,"Lire des articles scientifiques, reproduire des résultats publiés et expérimenter de nouvelles architectures de modèles.",B04,recherche;publications;état de l'art;arXiv
+C21,Prétraitement du texte,"Préparer des données textuelles : tokenisation, normalisation, lemmatisation, suppression des mots vides, expressions régulières.",B05,tokenisation;lemmatisation;stopwords;regex;spaCy;NLTK
+C22,Représentations vectorielles de mots,"Représenter des mots et des documents par des vecteurs : TF-IDF, Word2Vec, GloVe, fastText.",B05,word embeddings;Word2Vec;GloVe;fastText;TF-IDF
+C23,Transformers et modèles de langue,"Exploiter des modèles Transformers (BERT, CamemBERT, GPT) avec Hugging Face pour classer, extraire ou générer du texte.",B05,Transformers;BERT;Hugging Face;modèle de langue
+C24,Analyse sémantique et recherche d'information,"Mesurer la similarité sémantique entre textes, construire des moteurs de recherche sémantique et des systèmes de recommandation textuelle.",B05,similarité sémantique;recherche sémantique;SBERT;cosinus
+C25,"IA générative, LLM et RAG","Concevoir des applications à base de grands modèles de langage : prompt engineering, génération augmentée par récupération (RAG), agents et chatbots.",B05,LLM;RAG;prompt engineering;chatbot;agents;LangChain
+C26,Pipelines de données ETL/ELT,"Concevoir des pipelines d'ingestion et de transformation de données (ETL/ELT) et les orchestrer, par exemple avec Airflow ou dbt.",B06,ETL;ELT;Airflow;dbt;ingestion
+C27,Traitement distribué Big Data,"Traiter de grands volumes de données de façon distribuée ou en flux avec Spark, Hadoop ou Kafka.",B06,Spark;Hadoop;Kafka;streaming;big data
+C28,Modélisation et entrepôts de données,"Modéliser des bases et des entrepôts de données (schéma en étoile, data warehouse, data lake) pour l'analyse décisionnelle.",B06,data warehouse;data lake;schéma en étoile;modélisation
+C29,Bases NoSQL et stockage,"Utiliser des bases NoSQL (MongoDB, Cassandra, Elasticsearch) et des systèmes de stockage objet.",B06,NoSQL;MongoDB;Cassandra;Elasticsearch
+C30,Qualité et gouvernance des données,"Garantir la qualité, la traçabilité, la sécurité et la conformité RGPD des données de l'organisation.",B06,qualité des données;gouvernance;RGPD;data catalog
+C31,Déploiement de modèles en production,"Mettre un modèle en production derrière une API (FastAPI, Flask) et assurer son service en temps réel ou par lots.",B07,déploiement;API;FastAPI;Flask;production
+C32,Conteneurisation et CI/CD,"Conteneuriser des applications avec Docker et Kubernetes et automatiser les tests et les déploiements (CI/CD).",B07,Docker;Kubernetes;CI/CD;GitHub Actions
+C33,Suivi et monitoring de modèles,"Suivre les expériences avec MLflow, versionner les modèles et surveiller la dérive des données et des performances en production.",B07,MLflow;monitoring;dérive;versioning
+C34,Cloud computing,"Utiliser les services cloud (AWS, Azure, Google Cloud) pour le calcul, le stockage et l'entraînement de modèles.",B07,cloud;AWS;Azure;GCP
+C35,Génie logiciel et versionnement,"Écrire du code propre, modulaire, testé et versionné avec Git en suivant les bonnes pratiques de développement.",B07,Git;tests unitaires;clean code;revue de code
+C36,Gestion de projet agile,"Piloter un projet data en méthode agile (Scrum, Kanban) : planification, priorisation, suivi des livrables et des délais.",B08,gestion de projet;Scrum;agile;planning
+C37,Compréhension des besoins métier,"Recueillir les besoins des utilisateurs et les traduire en problématiques data et en spécifications fonctionnelles.",B08,besoins métier;spécifications;client;cahier des charges
+C38,Communication et data storytelling,"Présenter des résultats clairement à des publics non techniques et raconter une histoire convaincante avec les données.",B08,communication;présentation;storytelling;vulgarisation
+C39,Travail en équipe et collaboration,"Collaborer au sein d'équipes pluridisciplinaires, partager ses connaissances et accompagner des profils juniors.",B08,travail en équipe;collaboration;mentorat
+C40,Éthique et IA responsable,"Identifier les biais des données et des modèles, assurer l'explicabilité et un usage responsable et équitable de l'IA.",B08,éthique;biais;explicabilité;IA responsable

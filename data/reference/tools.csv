@@ -1,0 +1,28 @@
+tool,competency_ids
+Python,C04
+pandas / NumPy,C01;C04
+R,C06;C07
+SQL,C02
+Excel,C05
+Power BI,C03
+Tableau,C03
+scikit-learn,C11;C15
+XGBoost / LightGBM,C11
+PyTorch,C17
+TensorFlow / Keras,C17
+OpenCV,C18
+spaCy / NLTK,C21
+Hugging Face Transformers,C23
+LangChain / LlamaIndex,C25
+Spark,C27
+Kafka,C27
+Airflow,C26
+dbt,C26;C28
+MongoDB,C29
+Docker,C32
+Kubernetes,C32
+MLflow,C33
+FastAPI / Flask,C31
+AWS / Azure / GCP,C34
+Git,C35
+Jira / Trello,C36
