@@ -23,3 +23,12 @@ Les instructions d'installation et d'utilisation seront complétées au fil de l
 - `src/skillmatch/data_loader.py` : lecture du référentiel et vérification de sa cohérence (un identifiant inconnu lève une `DataValidationError`).
 - `src/skillmatch/preprocessing.py` : nettoyage, découpage en phrases (jamais plus de 40 mots, emojis seuls ignorés) et règles de polarité (négation, intention).
 - Tests : `pytest tests/test_schemas.py tests/test_data_loader.py tests/test_preprocessing.py`.
+
+## Encodeurs (Louis)
+
+- `src/skillmatch/encoders.py` : les trois façons de transformer un texte en vecteur, derrière une même interface `TextEncoder` (vecteurs de norme 1, donc cosinus = produit scalaire).
+  - **SBERT** (`paraphrase-multilingual-MiniLM-L12-v2`) : l'encodeur principal, qui tient compte du contexte et du sens.
+  - **TF-IDF** : la référence « mots-clés », qui ne rapproche que des textes ayant des mots en commun.
+  - **fastText** : moyenne de vecteurs de mots, qui comprend les synonymes mais pas le contexte ni la négation.
+- `scripts/download_fasttext.py` : téléchargement des vecteurs fastText (~500 Mo, facultatif).
+- Tests : `pytest tests/test_encoders.py tests/test_fasttext.py`. Les tests SBERT sont marqués `slow` (chargement du modèle) : `pytest -m "not slow"` pour les ignorer.
