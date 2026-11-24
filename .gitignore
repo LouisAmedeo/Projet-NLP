@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Réponses des utilisateurs : données personnelles, jamais versionnées
+data/responses/
+
+
+# macOS
+.DS_Store
+
+# Vecteurs fastText téléchargés (scripts/download_fasttext.py)
+data/models/

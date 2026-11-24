@@ -1,0 +1,22 @@
+# --- Coeur NLP -------------------------------------------------------------
+# torch CPU : installer d'abord via
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+sentence-transformers>=3.0
+scikit-learn>=1.4          # baseline TF-IDF, PCA
+faiss-cpu>=1.8             # bonus RAG : index vectoriel (repli NumPy si absent)
+# numpy épinglé : sous Windows 11 avec Smart App Control, les DLL des versions
+# très récentes (réputation inconnue) peuvent être bloquées à l'import.
+numpy==2.2.6
+pandas>=2.1
+
+# --- Application web & visualisation ---------------------------------------
+streamlit>=1.36
+plotly>=5.20
+
+# --- Qualité / documentation ------------------------------------------------
+pytest>=8.0
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6.29
+kaleido>=1.0               # figures PNG statiques du notebook (facultatif : repli interactif)
