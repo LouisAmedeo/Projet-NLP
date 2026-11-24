@@ -1,0 +1,972 @@
+[
+  {
+    "profile_id": "T01",
+    "label": "Léa — reconversion marketing (FR)",
+    "expected_job": "J01",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Léa",
+      "education": "Bac+3 (Licence / Bachelor)",
+      "experience": "Moins d'un an (stages)",
+      "interest_blocks": [
+        "B01",
+        "B08"
+      ],
+      "likert": {
+        "B01": 4,
+        "B02": 2,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 3
+      },
+      "guided": {
+        "g_dashboard": true
+      },
+      "tools": [
+        "Excel",
+        "SQL"
+      ],
+      "open_answers": {
+        "q_experience": "Après cinq ans comme commerciale, j'ai rejoint le service marketing d'une mutuelle où je prépare chaque mois les chiffres d'adhésion par agence. Je récupère les extractions, je supprime les doublons et je corrige les codes postaux mal saisis.",
+        "q_projects": "Pendant ma formation, j'ai étudié les causes de résiliation des adhérents et identifié trois segments à risque ; j'ai présenté des pistes d'action à l'équipe fidélisation. J'ai aussi conçu un écran de pilotage des campagnes avec des filtres par région.",
+        "q_tools": "J'utilise Excel avec des tableaux croisés, Looker Studio pour les rapports partagés et quelques requêtes pour sortir les données de la base.",
+        "q_soft": "Je travaille en binôme avec le responsable marketing et je résume mes conclusions en une page avec deux graphiques.",
+        "q_aspiration": "Je veux continuer à transformer les chiffres en décisions concrètes pour les équipes terrain."
+      }
+    }
+  },
+  {
+    "profile_id": "T02",
+    "label": "Ben — e-commerce analyst (EN)",
+    "expected_job": "J01",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Ben",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B01"
+      ],
+      "likert": {
+        "B01": 4,
+        "B02": 3,
+        "B03": 2,
+        "B04": 1,
+        "B05": 1,
+        "B06": 2,
+        "B07": 1,
+        "B08": 3
+      },
+      "guided": {
+        "g_dashboard": true,
+        "g_stats_test": true
+      },
+      "tools": [
+        "SQL",
+        "Python",
+        "pandas / NumPy",
+        "Tableau"
+      ],
+      "open_answers": {
+        "q_experience": "I work as a junior analyst for an online retailer. Every week I pull order data from our database, fix inconsistent product categories and missing prices, and build the weekly sales report.",
+        "q_projects": "I investigated why the conversion rate dropped on mobile and suggested three changes to the checkout page. I also built an interactive dashboard tracking revenue, basket size and returns by country.",
+        "q_tools": "SQL for extracting and joining tables, Python with pandas for cleaning, Tableau for the dashboards.",
+        "q_soft": "I present my findings to the marketing team every Monday, keeping charts simple and avoiding technical jargon.",
+        "q_aspiration": "I would like to keep helping business teams make better decisions with data."
+      }
+    }
+  },
+  {
+    "profile_id": "T03",
+    "label": "Pauline — consultante décisionnel (FR)",
+    "expected_job": "J02",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Pauline",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B01",
+        "B06"
+      ],
+      "likert": {
+        "B01": 4,
+        "B02": 2,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 3,
+        "B07": 1,
+        "B08": 4
+      },
+      "guided": {
+        "g_dashboard": true
+      },
+      "tools": [
+        "Power BI",
+        "SQL",
+        "Excel"
+      ],
+      "open_answers": {
+        "q_experience": "Consultante dans une ESN, j'interviens chez des clients de la grande distribution pour refondre leur reporting financier. Je conçois les tables de faits et de dimensions de leur entrepôt et j'écris les requêtes qui alimentent les indicateurs.",
+        "q_projects": "J'ai migré une cinquantaine de rapports Excel vers une plateforme de reporting centralisée avec des droits par direction. Les contrôleurs de gestion consultent maintenant leurs marges en temps réel.",
+        "q_tools": "Power BI et le langage DAX, SQL Server, SSIS pour les chargements nocturnes.",
+        "q_soft": "J'anime les ateliers de recueil des besoins avec les directions financières et je rédige les spécifications avant chaque développement.",
+        "q_aspiration": "J'aimerais concevoir des solutions décisionnelles complètes pour aider les directions à piloter leur activité."
+      }
+    }
+  },
+  {
+    "profile_id": "T04",
+    "label": "Karim — développeur BI bancaire (FR)",
+    "expected_job": "J02",
+    "acceptable_jobs": [
+      "J08"
+    ],
+    "responses": {
+      "respondent": "Karim",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B01",
+        "B06"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 2,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 3,
+        "B07": 2,
+        "B08": 3
+      },
+      "guided": {
+        "g_dashboard": true,
+        "g_pipeline": true
+      },
+      "tools": [
+        "SQL"
+      ],
+      "open_answers": {
+        "q_experience": "Développeur BI dans une banque depuis deux ans : je maintiens l'entrepôt de données des risques, avec un modèle en étoile, et les cubes qui servent aux reportings réglementaires.",
+        "q_projects": "J'ai refait le tableau de suivi des encours de crédit demandé par la direction des risques, avec des alertes quand un indicateur dépasse son seuil.",
+        "q_tools": "Requêtes SQL complexes, Qlik Sense, Talend pour alimenter l'entrepôt.",
+        "q_soft": "Je recueille les demandes des métiers, je les traduis en spécifications et je fais des démonstrations régulières aux utilisateurs.",
+        "q_aspiration": "Rester dans le décisionnel et piloter la conception de l'entrepôt et des tableaux de bord."
+      }
+    }
+  },
+  {
+    "profile_id": "T05",
+    "label": "Manon — data scientist assurance (FR)",
+    "expected_job": "J03",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Manon",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B03",
+        "B02"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 4,
+        "B03": 4,
+        "B04": 2,
+        "B05": 1,
+        "B06": 1,
+        "B07": 2,
+        "B08": 3
+      },
+      "guided": {
+        "g_supervised": true
+      },
+      "tools": [
+        "Python",
+        "pandas / NumPy",
+        "scikit-learn",
+        "XGBoost / LightGBM"
+      ],
+      "open_answers": {
+        "q_experience": "Dans une compagnie d'assurance, je prévois quels clients risquent de résilier leur contrat. J'ai construit des variables à partir de l'historique des sinistres et des échanges avec le service client.",
+        "q_projects": "J'ai comparé une régression logistique et un modèle de boosting pour la détection de fraude, en vérifiant les performances sur un échantillon mis de côté et en suivant le rappel. J'ai aussi regroupé les assurés en profils de comportement.",
+        "q_tools": "Python, pandas, scikit-learn et LightGBM, des notebooks Jupyter.",
+        "q_soft": "J'explique les résultats aux actuaires et aux managers en insistant sur l'impact financier.",
+        "q_aspiration": "Construire des modèles prédictifs utiles qui ont un vrai impact sur les décisions de l'entreprise."
+      }
+    }
+  },
+  {
+    "profile_id": "T06",
+    "label": "Alex — predictive modelling (EN)",
+    "expected_job": "J03",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Alex",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B03"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 4,
+        "B03": 4,
+        "B04": 2,
+        "B05": 1,
+        "B06": 2,
+        "B07": 2,
+        "B08": 3
+      },
+      "guided": {
+        "g_supervised": true,
+        "g_stats_test": true
+      },
+      "tools": [
+        "Python",
+        "scikit-learn",
+        "XGBoost / LightGBM"
+      ],
+      "open_answers": {
+        "q_experience": "I'm a data scientist at an energy company. I forecast which customers will churn and I engineer features from billing history and support calls.",
+        "q_projects": "I trained gradient boosting and random forest models to predict equipment failures, used cross-validation to tune them and reported precision and recall to the maintenance team. I also clustered sites with similar consumption patterns.",
+        "q_tools": "Python, scikit-learn, XGBoost, statsmodels.",
+        "q_soft": "I translate model results into business impact for non-technical managers.",
+        "q_aspiration": "I want to solve business problems with predictive models and measure their impact."
+      }
+    }
+  },
+  {
+    "profile_id": "T07",
+    "label": "Romain — ingénieur ML (FR)",
+    "expected_job": "J04",
+    "acceptable_jobs": [
+      "J09"
+    ],
+    "responses": {
+      "respondent": "Romain",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B07",
+        "B03"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 2,
+        "B03": 4,
+        "B04": 3,
+        "B05": 1,
+        "B06": 2,
+        "B07": 4,
+        "B08": 2
+      },
+      "guided": {
+        "g_deployment": true,
+        "g_supervised": true
+      },
+      "tools": [
+        "Python",
+        "PyTorch",
+        "FastAPI / Flask",
+        "Docker",
+        "MLflow",
+        "Git"
+      ],
+      "open_answers": {
+        "q_experience": "Ingénieur dans une start-up de recommandation, je transforme les prototypes des data scientists en code de production robuste, testé et maintenable.",
+        "q_projects": "J'ai réécrit le pipeline d'entraînement du modèle de recommandation pour qu'il tourne chaque nuit sur GPU et j'ai mis le modèle derrière une API qui répond en moins de cinquante millisecondes. J'ai aussi ajouté un suivi des expériences.",
+        "q_tools": "Python, PyTorch, FastAPI, Docker, MLflow, Git avec revue de code systématique.",
+        "q_soft": "Je fais le lien entre les data scientists et l'équipe produit, et j'accompagne les juniors sur les bonnes pratiques de code.",
+        "q_aspiration": "Industrialiser des modèles d'apprentissage et les faire passer à l'échelle."
+      }
+    }
+  },
+  {
+    "profile_id": "T08",
+    "label": "Sam — ML platform (EN)",
+    "expected_job": "J04",
+    "acceptable_jobs": [
+      "J09"
+    ],
+    "responses": {
+      "respondent": "Sam",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B07",
+        "B03"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 2,
+        "B03": 4,
+        "B04": 3,
+        "B05": 1,
+        "B06": 2,
+        "B07": 4,
+        "B08": 2
+      },
+      "guided": {
+        "g_deployment": true
+      },
+      "tools": [
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "FastAPI / Flask",
+        "Docker",
+        "Git"
+      ],
+      "open_answers": {
+        "q_experience": "I build production machine learning systems for a fraud detection team: training pipelines, model packaging and low-latency serving.",
+        "q_projects": "I turned a research notebook into a reproducible training pipeline with scikit-learn and PyTorch, then deployed the model as a REST service and load-tested it. I wrote unit tests for every preprocessing step.",
+        "q_tools": "Python, PyTorch, scikit-learn, FastAPI, Docker, GitHub.",
+        "q_soft": "I review my colleagues' pull requests and pair with data scientists to make their code production-ready.",
+        "q_aspiration": "I want to take models from prototype to large-scale production."
+      }
+    }
+  },
+  {
+    "profile_id": "T09",
+    "label": "Clara — textes juridiques (FR)",
+    "expected_job": "J05",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Clara",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B05"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 2,
+        "B03": 3,
+        "B04": 3,
+        "B05": 4,
+        "B06": 1,
+        "B07": 2,
+        "B08": 2
+      },
+      "guided": {
+        "g_tokenization": true,
+        "g_finetuning": true
+      },
+      "tools": [
+        "Python",
+        "spaCy / NLTK",
+        "Hugging Face Transformers"
+      ],
+      "open_answers": {
+        "q_experience": "Dans une legaltech, j'extrais automatiquement les clauses importantes des contrats et je classe les documents par type.",
+        "q_projects": "J'ai entraîné un modèle CamemBERT pour reconnaître les noms de parties et les dates dans les contrats. J'ai aussi construit un moteur qui retrouve les jurisprudences proches d'une question, même formulée avec d'autres mots.",
+        "q_tools": "spaCy pour découper et lemmatiser les textes, Hugging Face Transformers, des expressions régulières pour nettoyer les documents scannés.",
+        "q_soft": "Je travaille avec des juristes pour annoter les données et je leur montre régulièrement les erreurs du modèle.",
+        "q_aspiration": "Développer des outils qui comprennent le langage écrit et aident à analyser des textes."
+      }
+    }
+  },
+  {
+    "profile_id": "T10",
+    "label": "Omar — sentiment analysis (EN)",
+    "expected_job": "J05",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Omar",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "Moins d'un an (stages)",
+      "interest_blocks": [
+        "B05"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 2,
+        "B03": 3,
+        "B04": 2,
+        "B05": 4,
+        "B06": 1,
+        "B07": 1,
+        "B08": 2
+      },
+      "guided": {
+        "g_tokenization": true,
+        "g_supervised": true
+      },
+      "tools": [
+        "Python",
+        "spaCy / NLTK",
+        "scikit-learn",
+        "Hugging Face Transformers"
+      ],
+      "open_answers": {
+        "q_experience": "I analyse customer reviews for a hotel chain: I detect the topics guests complain about and measure the sentiment of each review.",
+        "q_projects": "I compared a bag-of-words baseline with word vectors and then a fine-tuned BERT model to classify reviews by sentiment. I also built a search tool that finds similar reviews by meaning rather than exact words.",
+        "q_tools": "NLTK and spaCy for tokenization, scikit-learn, Hugging Face.",
+        "q_soft": "I share weekly insights with the customer experience team.",
+        "q_aspiration": "I'd like to work on natural language processing: text classification, information extraction and semantic search."
+      }
+    }
+  },
+  {
+    "profile_id": "T11",
+    "label": "Inès — assistant documentaire (FR)",
+    "expected_job": "J06",
+    "acceptable_jobs": [
+      "J05"
+    ],
+    "responses": {
+      "respondent": "Inès",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B05"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 1,
+        "B03": 2,
+        "B04": 2,
+        "B05": 4,
+        "B06": 2,
+        "B07": 3,
+        "B08": 2
+      },
+      "guided": {
+        "g_deployment": true
+      },
+      "tools": [
+        "Python",
+        "LangChain / LlamaIndex",
+        "Hugging Face Transformers"
+      ],
+      "open_answers": {
+        "q_experience": "Dans un grand groupe industriel, je développe un assistant qui répond aux questions des techniciens à partir des manuels de maintenance.",
+        "q_projects": "Le système découpe les manuels en passages, les indexe dans une base vectorielle et fournit les passages les plus pertinents au modèle de langue avant qu'il rédige sa réponse, avec les sources citées. J'ai écrit des consignes très précises pour limiter les inventions.",
+        "q_tools": "LangChain, une base vectorielle Chroma, l'API d'un modèle de langue et des modèles open source servis en local.",
+        "q_soft": "Je présente les limites de l'outil aux utilisateurs et je fais attention aux données confidentielles.",
+        "q_aspiration": "Concevoir des applications fiables autour des grands modèles de langage : agents, assistants et génération de contenu."
+      }
+    }
+  },
+  {
+    "profile_id": "T12",
+    "label": "Tom — LLM agents (EN)",
+    "expected_job": "J06",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Tom",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B05"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 1,
+        "B03": 2,
+        "B04": 2,
+        "B05": 4,
+        "B06": 1,
+        "B07": 3,
+        "B08": 2
+      },
+      "guided": {},
+      "tools": [
+        "Python",
+        "LangChain / LlamaIndex",
+        "FastAPI / Flask"
+      ],
+      "open_answers": {
+        "q_experience": "I build chatbots and LLM agents for a customer service platform.",
+        "q_projects": "I designed an agent that calls internal tools to check order status and drafts replies, with guardrails against hallucinations. I evaluated prompts on a test set and added retrieval over our help center articles.",
+        "q_tools": "LangChain, LlamaIndex, OpenAI and open-source models, FastAPI.",
+        "q_soft": "I discuss responsible AI and data privacy with the product team.",
+        "q_aspiration": "Build reliable generative AI applications: assistants, RAG systems and agents."
+      }
+    }
+  },
+  {
+    "profile_id": "T13",
+    "label": "Hugo — contrôle qualité visuel (FR)",
+    "expected_job": "J07",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Hugo",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B04"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 2,
+        "B03": 3,
+        "B04": 4,
+        "B05": 1,
+        "B06": 1,
+        "B07": 2,
+        "B08": 2
+      },
+      "guided": {
+        "g_finetuning": true
+      },
+      "tools": [
+        "Python",
+        "PyTorch",
+        "OpenCV"
+      ],
+      "open_answers": {
+        "q_experience": "Chez un équipementier automobile, je développe un système qui détecte les défauts de peinture sur les carrosseries à partir des images des caméras de la chaîne.",
+        "q_projects": "J'ai annoté quelques milliers d'images, adapté un réseau déjà entraîné sur ImageNet et entraîné un détecteur d'objets qui localise les rayures. J'ai aussi segmenté les zones de soudure sur des radiographies.",
+        "q_tools": "PyTorch, OpenCV, YOLO, un GPU pour l'entraînement.",
+        "q_soft": "Je travaille avec les opérateurs pour comprendre quels défauts sont vraiment critiques.",
+        "q_aspiration": "Développer des modèles qui analysent des images et des vidéos pour l'industrie ou la santé."
+      }
+    }
+  },
+  {
+    "profile_id": "T14",
+    "label": "Lina — medical imaging (EN)",
+    "expected_job": "J07",
+    "acceptable_jobs": [
+      "J11"
+    ],
+    "responses": {
+      "respondent": "Lina",
+      "education": "Doctorat",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B04"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 3,
+        "B03": 3,
+        "B04": 4,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 2
+      },
+      "guided": {
+        "g_finetuning": true
+      },
+      "tools": [
+        "Python",
+        "PyTorch",
+        "TensorFlow / Keras",
+        "OpenCV"
+      ],
+      "open_answers": {
+        "q_experience": "I work on medical imaging in a hospital research lab: I classify chest X-rays and segment tumours on MRI scans.",
+        "q_projects": "I fine-tuned a pretrained convolutional network on a small labelled dataset and used data augmentation to fight overfitting. I also built a tool that counts cells on microscope images.",
+        "q_tools": "PyTorch, TensorFlow, OpenCV, GPUs.",
+        "q_soft": "I explain model predictions to radiologists with heatmaps.",
+        "q_aspiration": "Develop computer vision models for healthcare: classification, detection and segmentation."
+      }
+    }
+  },
+  {
+    "profile_id": "T15",
+    "label": "Nathan — plateforme de données (FR)",
+    "expected_job": "J08",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Nathan",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B06"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 1,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 4,
+        "B07": 3,
+        "B08": 2
+      },
+      "guided": {
+        "g_pipeline": true
+      },
+      "tools": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Kafka"
+      ],
+      "open_answers": {
+        "q_experience": "Je construis la plateforme de données d'une enseigne de distribution : chaque nuit, des flux récupèrent les ventes des magasins, les nettoient et les chargent dans l'entrepôt.",
+        "q_projects": "J'ai migré les traitements batch vers Spark pour absorber plusieurs milliards de lignes et j'ai mis en place un flux temps réel des passages en caisse avec Kafka. J'ai modélisé les tables de l'entrepôt pour les analystes.",
+        "q_tools": "Python, SQL, Airflow pour orchestrer, dbt pour les transformations, Spark, Kafka, BigQuery.",
+        "q_soft": "Je documente chaque table et je travaille avec les analystes pour garantir la qualité des données.",
+        "q_aspiration": "Construire et fiabiliser l'infrastructure de données, les pipelines et les traitements à grande échelle."
+      }
+    }
+  },
+  {
+    "profile_id": "T16",
+    "label": "Eva — data pipelines (EN)",
+    "expected_job": "J08",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Eva",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B06"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 1,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 4,
+        "B07": 3,
+        "B08": 2
+      },
+      "guided": {
+        "g_pipeline": true
+      },
+      "tools": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Kafka",
+        "MongoDB"
+      ],
+      "open_answers": {
+        "q_experience": "I'm a data engineer at a fintech. I design ingestion pipelines that pull data from partner APIs and load it into our data lake and warehouse.",
+        "q_projects": "I rebuilt our nightly ETL with Airflow and dbt, added data quality checks and lineage, and moved heavy jobs to Spark on a cluster.",
+        "q_tools": "SQL, Python, Airflow, dbt, Spark, Kafka, Snowflake, MongoDB.",
+        "q_soft": "I work closely with analysts and document every dataset.",
+        "q_aspiration": "I want to build robust data infrastructure: pipelines, warehouses and distributed processing."
+      }
+    }
+  },
+  {
+    "profile_id": "T17",
+    "label": "Julien — industrialisation des modèles (FR)",
+    "expected_job": "J09",
+    "acceptable_jobs": [
+      "J04"
+    ],
+    "responses": {
+      "respondent": "Julien",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B07"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 1,
+        "B03": 2,
+        "B04": 1,
+        "B05": 1,
+        "B06": 2,
+        "B07": 5,
+        "B08": 2
+      },
+      "guided": {
+        "g_deployment": true,
+        "g_pipeline": true
+      },
+      "tools": [
+        "Docker",
+        "Kubernetes",
+        "MLflow",
+        "AWS / Azure / GCP",
+        "Git"
+      ],
+      "open_answers": {
+        "q_experience": "Dans une banque, je m'occupe de tout ce qui se passe après l'entraînement des modèles : empaquetage, déploiement automatisé et surveillance en production.",
+        "q_projects": "J'ai mis en place une chaîne d'intégration continue qui teste, construit une image Docker et déploie chaque nouvelle version du modèle sur Kubernetes. J'ai ajouté des alertes quand les données de production s'éloignent des données d'entraînement.",
+        "q_tools": "Docker, Kubernetes, GitLab CI, MLflow, Prometheus et Grafana, AWS.",
+        "q_soft": "Je fais le lien entre les data scientists et l'équipe infrastructure.",
+        "q_aspiration": "Automatiser le cycle de vie des modèles et leur surveillance en production sur le cloud."
+      }
+    }
+  },
+  {
+    "profile_id": "T18",
+    "label": "Priya — MLOps (EN)",
+    "expected_job": "J09",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Priya",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B07"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 1,
+        "B03": 2,
+        "B04": 1,
+        "B05": 1,
+        "B06": 2,
+        "B07": 5,
+        "B08": 2
+      },
+      "guided": {
+        "g_deployment": true
+      },
+      "tools": [
+        "Docker",
+        "Kubernetes",
+        "MLflow",
+        "AWS / Azure / GCP",
+        "Git"
+      ],
+      "open_answers": {
+        "q_experience": "I'm an MLOps engineer: I automate the lifecycle of machine learning models on the cloud.",
+        "q_projects": "I set up CI/CD pipelines that retrain, containerize and deploy models to Kubernetes, with experiment tracking in MLflow and drift monitoring dashboards. I also cut our cloud bill by scheduling GPU instances on demand.",
+        "q_tools": "Docker, Kubernetes, GitHub Actions, MLflow, Terraform, Azure.",
+        "q_soft": "I write runbooks and train data scientists on deployment best practices.",
+        "q_aspiration": "Automate model deployment, monitoring and infrastructure on the cloud."
+      }
+    }
+  },
+  {
+    "profile_id": "T19",
+    "label": "Claire — biostatisticienne (FR)",
+    "expected_job": "J10",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Claire",
+      "education": "Doctorat",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B02"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 5,
+        "B03": 2,
+        "B04": 1,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 3
+      },
+      "guided": {
+        "g_stats_test": true
+      },
+      "tools": [
+        "R"
+      ],
+      "open_answers": {
+        "q_experience": "Biostatisticienne dans un laboratoire pharmaceutique, je calcule la taille des échantillons et j'analyse les résultats des essais cliniques.",
+        "q_projects": "J'ai comparé l'efficacité de deux traitements avec des tests de significativité et des intervalles de confiance, puis modélisé la survie des patients. J'ai aussi conçu le plan d'une étude randomisée.",
+        "q_tools": "R et SAS, un peu de Python.",
+        "q_soft": "Je rédige les rapports statistiques pour les médecins et les autorités de santé.",
+        "q_aspiration": "Concevoir des protocoles d'étude rigoureux et interpréter des résultats statistiques en santé."
+      }
+    }
+  },
+  {
+    "profile_id": "T20",
+    "label": "Daniel — experimentation (EN)",
+    "expected_job": "J10",
+    "acceptable_jobs": [
+      "J03"
+    ],
+    "responses": {
+      "respondent": "Daniel",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B02"
+      ],
+      "likert": {
+        "B01": 3,
+        "B02": 5,
+        "B03": 2,
+        "B04": 1,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 3
+      },
+      "guided": {
+        "g_stats_test": true
+      },
+      "tools": [
+        "R",
+        "Python"
+      ],
+      "open_answers": {
+        "q_experience": "I'm a statistician in a marketing team: I design experiments and analyse their results.",
+        "q_projects": "I designed A/B tests on our pricing page, computed sample sizes and confidence intervals, and built a Bayesian model to estimate campaign uplift. I also forecast weekly demand with seasonal models.",
+        "q_tools": "R, Python, statsmodels.",
+        "q_soft": "I explain statistical significance to product managers in simple terms.",
+        "q_aspiration": "Design rigorous studies and interpret statistical results for marketing decisions."
+      }
+    }
+  },
+  {
+    "profile_id": "T21",
+    "label": "Léo — doctorant en apprentissage (FR)",
+    "expected_job": "J11",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Léo",
+      "education": "Doctorat",
+      "experience": "Moins d'un an (stages)",
+      "interest_blocks": [
+        "B04"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 4,
+        "B03": 3,
+        "B04": 5,
+        "B05": 2,
+        "B06": 1,
+        "B07": 1,
+        "B08": 2
+      },
+      "guided": {
+        "g_finetuning": true
+      },
+      "tools": [
+        "Python",
+        "PyTorch"
+      ],
+      "open_answers": {
+        "q_experience": "Doctorant en apprentissage automatique, je travaille sur de nouvelles architectures de réseaux pour apprendre avec très peu d'exemples.",
+        "q_projects": "J'ai proposé une variante du mécanisme d'attention, reproduit les résultats de trois articles récents et publié un papier dans un atelier d'une grande conférence. Mes travaux reposent sur l'optimisation et l'algèbre linéaire.",
+        "q_tools": "PyTorch, JAX, des clusters de GPU.",
+        "q_soft": "J'encadre des stagiaires de master et je présente mes travaux en séminaire.",
+        "q_aspiration": "Faire avancer l'état de l'art en intelligence artificielle et publier mes recherches."
+      }
+    }
+  },
+  {
+    "profile_id": "T22",
+    "label": "Mia — research scientist (EN)",
+    "expected_job": "J11",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Mia",
+      "education": "Doctorat",
+      "experience": "1 à 3 ans",
+      "interest_blocks": [
+        "B04"
+      ],
+      "likert": {
+        "B01": 1,
+        "B02": 4,
+        "B03": 3,
+        "B04": 5,
+        "B05": 2,
+        "B06": 1,
+        "B07": 1,
+        "B08": 2
+      },
+      "guided": {},
+      "tools": [
+        "Python",
+        "PyTorch"
+      ],
+      "open_answers": {
+        "q_experience": "I'm a research scientist working on self-supervised learning for images.",
+        "q_projects": "I designed a new neural architecture, ran large-scale experiments on GPU clusters and published at a top machine learning conference. I regularly reproduce results from recent arXiv papers.",
+        "q_tools": "PyTorch, JAX, LaTeX.",
+        "q_soft": "I collaborate with other labs and review papers for conferences.",
+        "q_aspiration": "Push the state of the art in AI and publish research."
+      }
+    }
+  },
+  {
+    "profile_id": "T23",
+    "label": "Sophie — cheffe de projet data (FR)",
+    "expected_job": "J12",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "Sophie",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "Plus de 5 ans",
+      "interest_blocks": [
+        "B08"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 1,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 5
+      },
+      "guided": {
+        "g_project_lead": true
+      },
+      "tools": [
+        "Jira / Trello",
+        "Excel",
+        "SQL"
+      ],
+      "open_answers": {
+        "q_experience": "Cheffe de projet dans une mutuelle, je coordonne une équipe de cinq data scientists et data engineers qui livrent des outils pour les gestionnaires.",
+        "q_projects": "J'ai piloté le lancement d'un outil de détection de fraude : ateliers avec les gestionnaires pour cadrer le besoin, découpage en sprints, suivi du budget et présentation des résultats au comité de direction. J'ai aussi fait valider le projet par le délégué à la protection des données.",
+        "q_tools": "Jira, Confluence, Excel, un peu de SQL.",
+        "q_soft": "J'anime les rituels agiles, je facilite les échanges entre métier et technique et j'accompagne les nouveaux arrivants.",
+        "q_aspiration": "Piloter des projets data et IA de bout en bout en lien avec les métiers."
+      }
+    }
+  },
+  {
+    "profile_id": "T24",
+    "label": "David — product owner data (EN)",
+    "expected_job": "J12",
+    "acceptable_jobs": [],
+    "responses": {
+      "respondent": "David",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": [
+        "B08"
+      ],
+      "likert": {
+        "B01": 2,
+        "B02": 1,
+        "B03": 1,
+        "B04": 1,
+        "B05": 1,
+        "B06": 1,
+        "B07": 1,
+        "B08": 5
+      },
+      "guided": {
+        "g_project_lead": true
+      },
+      "tools": [
+        "Jira / Trello"
+      ],
+      "open_answers": {
+        "q_experience": "I'm a product owner for a data team at a telecom company.",
+        "q_projects": "I gathered requirements from sales managers, wrote user stories and prioritised the backlog for a churn prediction tool, then presented the results to the executive committee. I also made sure the project complied with GDPR.",
+        "q_tools": "Jira, Confluence, PowerPoint.",
+        "q_soft": "I run sprint plannings and retrospectives and coach junior team members.",
+        "q_aspiration": "Lead data and AI projects end-to-end, bridging business and technical teams."
+      }
+    }
+  }
+]

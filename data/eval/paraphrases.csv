@@ -1,0 +1,121 @@
+competency_id,lang,variant,sentence
+C01,fr,1,Je passais des heures à corriger les fichiers fournisseurs remplis d'erreurs de saisie avant de pouvoir m'en servir.
+C02,fr,1,J'interrogeais la base clients pour croiser les commandes avec les retours produits.
+C03,fr,1,J'ai créé un écran de suivi que la direction consulte chaque matin pour voir l'évolution des ventes.
+C04,fr,1,Je code de petits programmes qui retravaillent automatiquement des tableaux de chiffres.
+C05,fr,1,J'ai cherché à comprendre pourquoi le panier moyen baissait et proposé des actions aux magasins.
+C06,fr,1,J'ai vérifié si la différence de moyenne entre les deux groupes de patients était significative.
+C07,fr,1,J'ai estimé la probabilité qu'un client rembourse son crédit à partir de ses caractéristiques.
+C08,fr,1,Nous avons montré deux versions de la page d'accueil à des visiteurs tirés au hasard pour savoir laquelle convertissait mieux.
+C09,fr,1,J'anticipe les volumes de commandes des prochains mois à partir de l'historique hebdomadaire.
+C10,fr,1,J'ai étudié la convergence des méthodes de minimisation d'une fonction de coût et le calcul sur matrices.
+C11,fr,1,J'ai appris à un algorithme à reconnaître les e-mails frauduleux à partir d'exemples étiquetés.
+C12,fr,1,J'ai regroupé automatiquement les clients en familles aux comportements d'achat similaires.
+C13,fr,1,J'ai dérivé de nouveaux attributs à partir des dates et de l'historique d'achats pour rendre l'algorithme plus performant.
+C14,fr,1,J'ai vérifié que mon algorithme ne collait pas trop aux exemples d'apprentissage en le testant sur des données jamais vues.
+C15,fr,1,J'ai enchaîné la préparation et l'apprentissage dans un seul objet réutilisable puis cherché automatiquement les meilleurs réglages.
+C16,fr,1,J'ai codé une architecture à plusieurs couches cachées et observé l'effet du dropout.
+C17,fr,1,J'entraîne mes architectures profondes sur carte graphique avec la bibliothèque open source de Meta.
+C18,fr,1,Mon système repère les rayures sur les pièces à partir des photos prises sur la chaîne de production.
+C19,fr,1,Je suis parti d'un réseau déjà entraîné sur des millions d'images et je l'ai réadapté à notre petit lot de photos médicales.
+C20,fr,1,Je lis chaque semaine les dernières prépublications et je tente de refaire leurs expériences.
+C21,fr,1,Je découpe les phrases en mots et je ramène chaque mot à sa forme de base avant toute analyse.
+C22,fr,1,J'ai représenté chaque mot par un vecteur appris sur Wikipédia pour mesurer la proximité entre termes.
+C23,fr,1,J'ai utilisé un grand modèle pré-entraîné de type encodeur pour trier automatiquement les tickets du support.
+C24,fr,1,Mon moteur retrouve les questions déjà posées sur le forum même quand elles sont formulées autrement.
+C25,fr,1,J'ai construit un assistant qui va chercher les passages utiles dans la documentation interne avant de rédiger sa réponse.
+C26,fr,1,Chaque nuit un flux récupère les fichiers de nos partenaires les met en forme et les charge dans notre plateforme analytique.
+C27,fr,1,Nos traitements portent sur des milliards de lignes réparties sur un cluster de plusieurs dizaines de machines.
+C28,fr,1,J'ai conçu les tables de faits et de dimensions de notre base décisionnelle.
+C29,fr,1,Nous stockons les documents JSON des utilisateurs dans une base orientée documents.
+C30,fr,1,Je vérifie que les fichiers respectent la réglementation sur les informations personnelles et je documente l'origine de chaque champ.
+C31,fr,1,J'ai exposé mon algorithme sous forme de service web que l'application mobile appelle en direct.
+C32,fr,1,À chaque modification du dépôt la vérification se lance toute seule et une nouvelle version est livrée sans intervention dans des conteneurs.
+C33,fr,1,Je reçois une alerte quand les données réelles s'éloignent de celles vues à l'apprentissage et j'historise chaque essai.
+C34,fr,1,Nos serveurs ont été remplacés par des machines louées chez Amazon que nous allumons à la demande.
+C35,fr,1,Je relis les contributions de mes collègues et chaque fonction que j'écris est accompagnée de vérifications automatiques.
+C36,fr,1,J'organise le travail de l'équipe en itérations de deux semaines avec un point quotidien.
+C37,fr,1,J'ai animé des ateliers avec les utilisateurs pour comprendre leurs attentes avant de lancer le développement.
+C38,fr,1,J'explique mes analyses aux directeurs avec des graphiques simples et sans jargon.
+C39,fr,1,J'aime faire monter en compétences les stagiaires et partager mes astuces avec les collègues.
+C40,fr,1,J'ai vérifié que l'algorithme d'octroi de crédit ne défavorisait pas certaines catégories de clients.
+C01,fr,2,"Avant toute analyse, je retire les lignes répétées et je complète les cases vides des fichiers reçus."
+C02,fr,2,Je sors moi-même les informations dont j'ai besoin en interrogeant les tables de l'entreprise avec des commandes de sélection.
+C03,fr,2,"J'ai fabriqué un écran de pilotage, actualisé tous les matins, où les managers voient d'un coup d'œil s'ils atteignent leurs objectifs."
+C04,fr,2,J'automatise la manipulation de mes tableaux de chiffres avec de petits scripts et des bibliothèques de calcul.
+C05,fr,2,J'ai fouillé les chiffres de fréquentation pour repérer les tendances et suggérer à la direction où concentrer ses efforts.
+C06,fr,2,J'ai calculé la moyenne et l'écart-type des notes puis vérifié si l'écart observé entre les deux classes pouvait être dû au hasard.
+C07,fr,2,J'ai décrit le nombre d'appels reçus par heure avec une loi de Poisson et estimé ses paramètres.
+C08,fr,2,Nous avons envoyé deux objets d'e-mail différents à deux moitiés de la liste de clients pour voir lequel était le plus ouvert.
+C09,fr,2,J'estime la consommation électrique des semaines à venir en tenant compte des cycles saisonniers et des jours fériés.
+C10,fr,2,J'ai implémenté à la main la minimisation d'une fonction de perte et je manipule des vecteurs propres.
+C11,fr,2,J'ai appris à un programme à prédire le prix d'un appartement à partir d'exemples de ventes passées.
+C12,fr,2,"Sans aucune étiquette, j'ai fait émerger des groupes de magasins qui se ressemblent et je les ai représentés sur deux axes."
+C13,fr,2,J'ai transformé les dates en jour de la semaine et créé des ratios à partir des montants pour aider l'algorithme.
+C14,fr,2,J'ai mis de côté une partie des données pour mesurer honnêtement les erreurs de mon algorithme et éviter qu'il apprenne par cœur.
+C15,fr,2,"J'ai assemblé toutes les étapes de préparation et l'algorithme dans une chaîne unique, puis testé automatiquement des centaines de combinaisons de réglages."
+C16,fr,2,"J'ai construit un modèle inspiré du cerveau, avec plusieurs couches cachées, et réglé le taux d'abandon pour limiter le sur-ajustement."
+C17,fr,2,Je programme mes architectures à plusieurs couches avec la bibliothèque de Google et je les fais tourner sur des cartes graphiques louées.
+C18,fr,2,Mon programme reconnaît automatiquement les panneaux de signalisation sur les vidéos des caméras embarquées.
+C19,fr,2,"Plutôt que de partir de zéro, j'ai repris un modèle existant et je l'ai spécialisé sur nos quelques centaines d'exemples."
+C20,fr,2,Je dévore les derniers papiers des grandes conférences et je tente de retrouver leurs chiffres avant d'imaginer mes propres variantes.
+C21,fr,2,"Avant d'analyser les commentaires, je les coupe en mots, je mets tout en minuscules et je retire les mots trop fréquents comme « le » ou « de »."
+C22,fr,2,J'ai transformé chaque terme du vocabulaire en une liste de nombres pour que les termes de sens voisin soient proches.
+C23,fr,2,J'ai réutilisé un grand modèle pré-entraîné sur des milliards de phrases pour reconnaître automatiquement le sujet des courriels.
+C24,fr,2,"Mon outil propose des articles proches de celui qu'on lit en comparant le sens des textes, pas seulement les mots."
+C25,fr,2,J'ai créé un assistant qui consulte nos documents internes puis rédige une réponse en citant ses sources.
+C26,fr,2,"J'ai automatisé la récupération quotidienne des fichiers des partenaires, leur mise en forme et leur chargement dans notre base d'analyse."
+C27,fr,2,Nos calculs sont répartis sur des dizaines de machines car les journaux d'activité pèsent plusieurs téraoctets par jour.
+C28,fr,2,"J'ai organisé la base décisionnelle autour d'une table centrale des ventes reliée aux tables clients, produits et dates."
+C29,fr,2,"Nous rangeons les profils utilisateurs dans une base sans schéma fixe, sous forme de documents."
+C30,fr,2,"Je m'assure que les informations personnelles sont protégées, que chaque champ est documenté et que les erreurs de saisie sont détectées."
+C31,fr,2,J'ai rendu mon modèle accessible aux autres applications par un service web qui répond en quelques millisecondes.
+C32,fr,2,Mon application est empaquetée dans une image portable et chaque modification du code déclenche automatiquement les vérifications et la mise en ligne.
+C33,fr,2,Je garde l'historique de chaque essai d'entraînement et je reçois une alerte si la qualité des prédictions se dégrade.
+C34,fr,2,Nous louons de la puissance de calcul et de l'espace de stockage chez un grand fournisseur en ligne au lieu d'acheter des serveurs.
+C35,fr,2,"Je découpe mon code en petites fonctions réutilisables, chacune vérifiée automatiquement, et je garde l'historique de chaque changement."
+C36,fr,2,Nous planifions le travail par cycles courts avec une réunion debout chaque matin et un tableau de tâches partagé.
+C37,fr,2,"Avant de coder quoi que ce soit, j'interroge les futurs usagers sur leurs difficultés et je rédige ce que l'outil devra faire."
+C38,fr,2,Je raconte les résultats sous forme d'histoire avec quelques visuels pour que la direction comprenne sans être technicienne.
+C39,fr,2,"Dans un groupe mêlant designers, développeurs et métiers, j'aide les nouveaux à prendre leurs marques."
+C40,fr,2,J'ai vérifié que l'outil de tri des CV ne pénalisait pas les candidates et j'ai rendu ses décisions compréhensibles.
+C01,en,1,"Before any analysis I remove duplicate rows, fill in blanks and fix badly formatted dates in the files we receive."
+C02,en,1,I write queries that join the orders and customers tables to pull exactly the figures I need.
+C03,en,1,I built an interactive screen that managers check every morning to follow their sales targets.
+C04,en,1,I automate the boring processing of spreadsheets with short scripts and numerical libraries.
+C05,en,1,I dug into footfall figures to spot trends and advised management where to focus.
+C06,en,1,I checked whether the difference in average scores between the two groups could be due to chance.
+C07,en,1,I estimated the likelihood that a borrower defaults from their profile using a logistic model.
+C08,en,1,We showed two versions of the signup page to random visitors to see which one converted better.
+C09,en,1,"I predict next quarter's demand from weekly history, accounting for seasonality and holidays."
+C10,en,1,I derived the gradient of a loss function by hand and work a lot with matrices and eigenvectors.
+C11,en,1,I taught an algorithm to flag fraudulent transactions from labelled examples.
+C12,en,1,"Without any labels, I grouped customers with similar buying habits and plotted them in two dimensions."
+C13,en,1,I turned timestamps into day-of-week variables and built ratios from amounts to help the algorithm.
+C14,en,1,I held out part of the data to measure my algorithm's errors honestly and make sure it was not memorising.
+C15,en,1,I chained the preparation steps and the learner into one reusable object and searched automatically for the best settings.
+C16,en,1,I stacked several hidden layers of artificial neurons and tuned dropout to limit overfitting.
+C17,en,1,I code my deep architectures with Meta's open-source library and train them on graphics cards.
+C18,en,1,My system spots scratches on parts from photos taken on the production line.
+C19,en,1,"Instead of starting from scratch, I reused a network trained on millions of images and adapted it to our few hundred examples."
+C20,en,1,I read the latest preprints every week and try to replicate their experiments before testing my own ideas.
+C21,en,1,"Before analysing comments, I split them into words, reduce each word to its root and remove very common words."
+C22,en,1,I turned every word of the vocabulary into a list of numbers so that words with related meanings end up close.
+C23,en,1,I reused a large pretrained encoder model to sort support tickets by topic automatically.
+C24,en,1,"My tool finds forum questions that were already asked, even when they are phrased differently."
+C25,en,1,I built an assistant that looks up relevant passages in internal documentation before writing its answer.
+C26,en,1,"Every night a job collects partner files, reshapes them and loads them into our analytics platform."
+C27,en,1,Our jobs process billions of rows spread across a cluster of dozens of machines.
+C28,en,1,I designed the fact and dimension tables of our reporting database.
+C29,en,1,We store user profiles as JSON documents in a schema-less database.
+C30,en,1,"I make sure personal information is protected, every field is documented and entry errors are detected."
+C31,en,1,I exposed my model as a web service that the mobile app calls in real time.
+C32,en,1,My app is packaged into a portable image and every code change automatically triggers checks and a new release.
+C33,en,1,I keep a history of every training run and get an alert when live data drifts away from the training data.
+C34,en,1,We rent computing power and storage from a big online provider instead of buying servers.
+C35,en,1,I review my colleagues' contributions and every function I write comes with automated checks.
+C36,en,1,We plan the work in two-week iterations with a short stand-up meeting every morning.
+C37,en,1,"Before coding anything, I interview future users about their pain points and write down what the tool must do."
+C38,en,1,I explain my analyses to executives with simple charts and no jargon.
+C39,en,1,I enjoy mentoring interns and sharing tips with colleagues from other teams.
+C40,en,1,I checked that the credit scoring algorithm did not disadvantage certain groups of customers.

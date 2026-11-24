@@ -85,3 +85,13 @@ Gestion de la sauvegarde et du chargement des données et des résultats du matc
 Tests :
 ```bash
 python -m pytest tests/test_scoring.py tests/test_matcher.py
+```
+
+## Évaluation (Louis)
+
+- `src/skillmatch/evaluation.py` : métriques (Top-1, Top-3, MRR, Top-1 tolérant), intervalles de confiance par bootstrap, calibration de chaque encodeur, ablations, test des négations et sensibilité des poids.
+- `scripts/evaluate.py` : lance toute l'évaluation et régénère `docs/EVALUATION.md` et `docs/evaluation_results.json`.
+- `data/eval/` : le jeu de test, jamais utilisé pour régler le système (24 profils, 120 paraphrases sans le vocabulaire du référentiel, 20 phrases négatives).
+- Résultat clé (`docs/EVALUATION.md`, §3) : sur les paraphrases, SBERT retrouve la bonne compétence avec un MRR de 0,58, contre 0,22 pour TF-IDF, qui ne trouve aucun mot commun pour 51 phrases sur 120.
+- Tests : `pytest tests/test_evaluation.py`.
+- Couverture des tests : `pytest --cov=skillmatch --cov-report=term-missing`.

@@ -1,10 +1,10 @@
 """SkillMatch : on analyse les compétences d'une personne et on lui recommande des métiers."""
 
 from .config import ScoringConfig
-from .data_loader import DataValidationError, load_reference, load_demo_profiles
+from .data_loader import DataValidationError, load_demo_profiles, load_reference, load_test_profiles
 from .encoders import FastTextEncoder, SentenceTransformerEncoder, TextEncoder, TfidfEncoder
-from .schemas import AnalysisResult, ReferenceData, UserResponses
 from .matcher import SkillMatcher
+from .schemas import AnalysisResult, ReferenceData, UserResponses
 
 
 def build_tfidf_encoder(reference: ReferenceData) -> TfidfEncoder:
@@ -30,13 +30,14 @@ __all__ = [
     "ReferenceData",
     "ScoringConfig",
     "SentenceTransformerEncoder",
+    "SkillMatcher",
     "TextEncoder",
     "TfidfEncoder",
     "UserResponses",
     "build_fasttext_encoder",
     "build_tfidf_encoder",
+    "load_demo_profiles",
+    "load_test_profiles",
     "load_reference",
     "reference_corpus",
-    "SkillMatcher",
-    "load_demo_profiles",
 ]
