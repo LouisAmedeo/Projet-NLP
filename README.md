@@ -23,6 +23,7 @@ Les instructions d'installation et d'utilisation seront complétées au fil de l
 - `src/skillmatch/data_loader.py` : lecture du référentiel et vérification de sa cohérence (un identifiant inconnu lève une `DataValidationError`).
 - `src/skillmatch/preprocessing.py` : nettoyage, découpage en phrases (jamais plus de 40 mots, emojis seuls ignorés) et règles de polarité (négation, intention).
 - Tests : `pytest tests/test_schemas.py tests/test_data_loader.py tests/test_preprocessing.py`.
+- `notebooks/SkillMatch_pipeline.ipynb` : le notebook qui déroule tout le pipeline pas à pas (référentiel, prétraitement, encodeurs, scoring, évaluation, bonus RAG/LLM), déjà exécuté. Il se régénère avec `python scripts/build_notebook.py` (`--no-exec` pour ne pas l'exécuter) ; sans serveur LLM, la partie bonus passe automatiquement en repli sans IA.
 
 ## Encodeurs (Louis)
 
