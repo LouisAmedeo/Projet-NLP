@@ -1,0 +1,1042 @@
+{
+ "encoders": {
+  "TF-IDF (lexical)": {
+   "taille": "—",
+   "famille": "lexical : mots identiques",
+   "calibration": [
+    0.0,
+    0.26
+   ],
+   "paraphrases": {
+    "top1": 0.13333333333333333,
+    "top3": 0.2,
+    "mrr": 0.22009264275709634
+   },
+   "paraphrases_mrr_ci": [
+    0.16407758693768149,
+    0.2801539830007576
+   ],
+   "paraphrases_fr": {
+    "top1": 0.1375,
+    "top3": 0.2,
+    "mrr": 0.2247139192918132
+   },
+   "paraphrases_en": {
+    "top1": 0.125,
+    "top3": 0.2,
+    "mrr": 0.21085008968766267
+   },
+   "paraphrases_sans_mot_commun": 51,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9583333333333334,
+     "top3": 1.0,
+     "mrr": 0.9791666666666666,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.6666666666666666,
+     "top3": 1.0,
+     "mrr": 0.8125,
+     "top1_tolerant": 0.75
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.8958333333333334,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "texte": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "preuves": {
+     "top1": 0.75,
+     "top3": 1.0,
+     "mrr": 0.861111111111111,
+     "top1_tolerant": 0.75
+    }
+   },
+   "ms_par_profil": 1.5
+  },
+  "fastText FR (vecteurs de mots)": {
+   "taille": "360 Mo",
+   "famille": "embeddings de mots fastText français, moyenne pondérée par l'IDF, sans contexte",
+   "calibration": [
+    0.549,
+    0.726
+   ],
+   "paraphrases": {
+    "top1": 0.11666666666666667,
+    "top3": 0.23333333333333334,
+    "mrr": 0.23574495243069427
+   },
+   "paraphrases_mrr_ci": [
+    0.1850687913648152,
+    0.2968187482905774
+   ],
+   "paraphrases_fr": {
+    "top1": 0.15,
+    "top3": 0.275,
+    "mrr": 0.26569010602957405
+   },
+   "paraphrases_en": {
+    "top1": 0.05,
+    "top3": 0.15,
+    "mrr": 0.17585464523293473
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "texte": {
+     "top1": 0.75,
+     "top3": 0.9583333333333334,
+     "mrr": 0.8506944444444443,
+     "top1_tolerant": 0.75
+    },
+    "preuves": {
+     "top1": 0.625,
+     "top3": 0.875,
+     "mrr": 0.7687500000000002,
+     "top1_tolerant": 0.625
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.736111111111111,
+    0.9446180555555544
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 0.6666666666666666,
+     "top3": 1.0,
+     "mrr": 0.8333333333333334,
+     "top1_tolerant": 0.6666666666666666
+    },
+    "texte": {
+     "top1": 0.5833333333333334,
+     "top3": 1.0,
+     "mrr": 0.7777777777777777,
+     "top1_tolerant": 0.5833333333333334
+    },
+    "preuves": {
+     "top1": 0.5,
+     "top3": 1.0,
+     "mrr": 0.6944444444444445,
+     "top1_tolerant": 0.5
+    }
+   },
+   "ms_par_profil": 1.3
+  },
+  "Vecteurs de mots statiques multilingues": {
+   "taille": "435 Mo",
+   "famille": "embeddings de mots entraînés pour la similarité, moyennés, sans contexte",
+   "calibration": [
+    0.151,
+    0.42
+   ],
+   "paraphrases": {
+    "top1": 0.30833333333333335,
+    "top3": 0.5583333333333333,
+    "mrr": 0.4660835028044526
+   },
+   "paraphrases_mrr_ci": [
+    0.396584885572381,
+    0.5366075919727858
+   ],
+   "paraphrases_fr": {
+    "top1": 0.2375,
+    "top3": 0.5125,
+    "mrr": 0.4098319606946353
+   },
+   "paraphrases_en": {
+    "top1": 0.45,
+    "top3": 0.65,
+    "mrr": 0.5785865870240869
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9583333333333334,
+     "top3": 1.0,
+     "mrr": 0.9791666666666666,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9513888888888888,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.7916666666666666,
+     "top3": 0.9166666666666666,
+     "mrr": 0.8680555555555555,
+     "top1_tolerant": 0.7916666666666666
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.875,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "texte": {
+     "top1": 0.75,
+     "top3": 1.0,
+     "mrr": 0.861111111111111,
+     "top1_tolerant": 0.75
+    },
+    "preuves": {
+     "top1": 0.5,
+     "top3": 0.8333333333333334,
+     "mrr": 0.6840277777777777,
+     "top1_tolerant": 0.5
+    }
+   },
+   "ms_par_profil": 2.5
+  },
+  "SBERT anglais MiniLM-L6 (sujet)": {
+   "taille": "91 Mo",
+   "famille": "contextuel, entraîné sur l'anglais (pseudo-code du sujet)",
+   "calibration": [
+    0.317,
+    0.557
+   ],
+   "paraphrases": {
+    "top1": 0.2916666666666667,
+    "top3": 0.4666666666666667,
+    "mrr": 0.42263285540685697
+   },
+   "paraphrases_mrr_ci": [
+    0.35579348473271516,
+    0.4966085680831222
+   ],
+   "paraphrases_fr": {
+    "top1": 0.225,
+    "top3": 0.3625,
+    "mrr": 0.3439650261499256
+   },
+   "paraphrases_en": {
+    "top1": 0.425,
+    "top3": 0.675,
+    "mrr": 0.5799685139207199
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.875,
+     "top3": 1.0,
+     "mrr": 0.9305555555555555,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.8333333333333334,
+     "top3": 1.0,
+     "mrr": 0.9166666666666666,
+     "top1_tolerant": 0.875
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.8472222222222223,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "texte": {
+     "top1": 0.8333333333333334,
+     "top3": 1.0,
+     "mrr": 0.9166666666666666,
+     "top1_tolerant": 0.8333333333333334
+    },
+    "preuves": {
+     "top1": 0.6666666666666666,
+     "top3": 1.0,
+     "mrr": 0.8194444444444443,
+     "top1_tolerant": 0.6666666666666666
+    }
+   },
+   "ms_par_profil": 48.2
+  },
+  "SBERT multilingue MiniLM (retenu)": {
+   "taille": "471 Mo",
+   "famille": "contextuel multilingue, 12 couches, dim. 384",
+   "calibration": [
+    0.329,
+    0.596
+   ],
+   "paraphrases": {
+    "top1": 0.44166666666666665,
+    "top3": 0.6416666666666667,
+    "mrr": 0.5801808921541866
+   },
+   "paraphrases_mrr_ci": [
+    0.5110933330796694,
+    0.6505159914544449
+   ],
+   "paraphrases_fr": {
+    "top1": 0.4,
+    "top3": 0.6125,
+    "mrr": 0.5484763045612462
+   },
+   "paraphrases_en": {
+    "top1": 0.525,
+    "top3": 0.7,
+    "mrr": 0.6435900673400673
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.875,
+     "top3": 1.0,
+     "mrr": 0.9375,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.8333333333333334,
+     "top3": 1.0,
+     "mrr": 0.9097222222222222,
+     "top1_tolerant": 0.875
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.875,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "texte": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "preuves": {
+     "top1": 0.8333333333333334,
+     "top3": 1.0,
+     "mrr": 0.9027777777777778,
+     "top1_tolerant": 0.8333333333333334
+    }
+   },
+   "ms_par_profil": 93.8
+  },
+  "E5 multilingue small": {
+   "taille": "471 Mo",
+   "famille": "contextuel multilingue (E5), dim. 384",
+   "calibration": [
+    0.843,
+    0.879
+   ],
+   "paraphrases": {
+    "top1": 0.25,
+    "top3": 0.48333333333333334,
+    "mrr": 0.40051631030779905
+   },
+   "paraphrases_mrr_ci": [
+    0.3372839552536243,
+    0.4711592559850831
+   ],
+   "paraphrases_fr": {
+    "top1": 0.1375,
+    "top3": 0.4,
+    "mrr": 0.30432618988107013
+   },
+   "paraphrases_en": {
+    "top1": 0.475,
+    "top3": 0.65,
+    "mrr": 0.5928965511612571
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.9583333333333334,
+     "top3": 1.0,
+     "mrr": 0.9791666666666666,
+     "top1_tolerant": 1.0
+    },
+    "preuves": {
+     "top1": 0.75,
+     "top3": 0.9583333333333334,
+     "mrr": 0.8555555555555555,
+     "top1_tolerant": 0.75
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.9375,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "texte": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.75,
+     "top3": 1.0,
+     "mrr": 0.861111111111111,
+     "top1_tolerant": 0.75
+    }
+   },
+   "ms_par_profil": 104.7
+  },
+  "SBERT multilingue MPNet": {
+   "taille": "1,1 Go",
+   "famille": "contextuel multilingue, 12 couches, dim. 768",
+   "calibration": [
+    0.374,
+    0.627
+   ],
+   "paraphrases": {
+    "top1": 0.4666666666666667,
+    "top3": 0.6916666666666667,
+    "mrr": 0.6059656981244442
+   },
+   "paraphrases_mrr_ci": [
+    0.5398375209783531,
+    0.6752320084562531
+   ],
+   "paraphrases_fr": {
+    "top1": 0.475,
+    "top3": 0.675,
+    "mrr": 0.6074779857820276
+   },
+   "paraphrases_en": {
+    "top1": 0.45,
+    "top3": 0.725,
+    "mrr": 0.6029411228092769
+   },
+   "paraphrases_sans_mot_commun": null,
+   "profils_test": {
+    "complet": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "texte": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9583333333333334
+    },
+    "preuves": {
+     "top1": 0.8333333333333334,
+     "top3": 1.0,
+     "mrr": 0.9097222222222222,
+     "top1_tolerant": 0.8333333333333334
+    }
+   },
+   "profils_test_texte_mrr_ci": [
+    0.8958333333333334,
+    1.0
+   ],
+   "profils_dev": {
+    "complet": {
+     "top1": 1.0,
+     "top3": 1.0,
+     "mrr": 1.0,
+     "top1_tolerant": 1.0
+    },
+    "texte": {
+     "top1": 0.9166666666666666,
+     "top3": 1.0,
+     "mrr": 0.9583333333333334,
+     "top1_tolerant": 0.9166666666666666
+    },
+    "preuves": {
+     "top1": 0.75,
+     "top3": 0.8333333333333334,
+     "mrr": 0.8333333333333334,
+     "top1_tolerant": 0.75
+    }
+   },
+   "ms_par_profil": 368.3
+  }
+ },
+ "n": {
+  "dev": 12,
+  "test": 24,
+  "paraphrases": 120,
+  "negations": 20
+ },
+ "ablations": {
+  "pipeline complet (retenu)": {
+   "complet": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9583333333333334,
+    "top1_tolerant": 0.9583333333333334
+   },
+   "texte": {
+    "top1": 0.875,
+    "top3": 1.0,
+    "mrr": 0.9375,
+    "top1_tolerant": 0.9166666666666666
+   }
+  },
+  "sans segmentation (1 vecteur par réponse)": {
+   "complet": {
+    "top1": 0.9583333333333334,
+    "top3": 1.0,
+    "mrr": 0.9791666666666666,
+    "top1_tolerant": 1.0
+   },
+   "texte": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9583333333333334,
+    "top1_tolerant": 0.9583333333333334
+   }
+  },
+  "agrégation moyenne au lieu du max": {
+   "complet": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9583333333333334,
+    "top1_tolerant": 1.0
+   },
+   "texte": {
+    "top1": 0.7916666666666666,
+    "top3": 1.0,
+    "mrr": 0.8958333333333334,
+    "top1_tolerant": 0.9166666666666666
+   }
+  },
+  "sans calibration (cosinus brut)": {
+   "complet": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "mrr": 1.0,
+    "top1_tolerant": 1.0
+   },
+   "texte": {
+    "top1": 0.9583333333333334,
+    "top3": 1.0,
+    "mrr": 0.9791666666666666,
+    "top1_tolerant": 1.0
+   }
+  },
+  "sans règles de polarité": {
+   "complet": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9583333333333334,
+    "top1_tolerant": 0.9583333333333334
+   },
+   "texte": {
+    "top1": 0.875,
+    "top3": 1.0,
+    "mrr": 0.9375,
+    "top1_tolerant": 0.9166666666666666
+   }
+  }
+ },
+ "texte_reference": {
+  "nom": {
+   "paraphrases": {
+    "top1": 0.26666666666666666,
+    "top3": 0.5083333333333333,
+    "mrr": 0.42148741732089523
+   },
+   "profils_texte": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9513888888888888,
+    "top1_tolerant": 1.0
+   }
+  },
+  "description": {
+   "paraphrases": {
+    "top1": 0.4666666666666667,
+    "top3": 0.675,
+    "mrr": 0.6035184904534749
+   },
+   "profils_texte": {
+    "top1": 0.875,
+    "top3": 1.0,
+    "mrr": 0.9375,
+    "top1_tolerant": 0.9583333333333334
+   }
+  },
+  "nom + description": {
+   "paraphrases": {
+    "top1": 0.44166666666666665,
+    "top3": 0.6416666666666667,
+    "mrr": 0.5801808921541866
+   },
+   "profils_texte": {
+    "top1": 0.875,
+    "top3": 1.0,
+    "mrr": 0.9375,
+    "top1_tolerant": 0.9166666666666666
+   }
+  },
+  "nom + description + mots-clés": {
+   "paraphrases": {
+    "top1": 0.44166666666666665,
+    "top3": 0.6666666666666666,
+    "mrr": 0.5889527476612718
+   },
+   "profils_texte": {
+    "top1": 0.9166666666666666,
+    "top3": 1.0,
+    "mrr": 0.9583333333333334,
+    "top1_tolerant": 1.0
+   }
+  }
+ },
+ "hors_sujet": {
+  "avec calibration (retenu)": {
+   "couverture": 0.0,
+   "meilleur_metier": 0.0,
+   "attendu_test_mediane": 0.6502597110886008,
+   "attendu_test_forte": 0.875
+  },
+  "sans calibration": {
+   "couverture": 0.050432079669553785,
+   "meilleur_metier": 0.07382306617458888,
+   "attendu_test_mediane": 0.5620806543393568,
+   "attendu_test_forte": 0.16666666666666666
+  }
+ },
+ "negations": {
+  "sans_regles": {
+   "preuves_creees": 0.7,
+   "semantique_moyenne": 0.36850000000000005,
+   "cos_moyen": 0.38835000000000003
+  },
+  "avec_regles": {
+   "preuves_creees": 0.0,
+   "semantique_moyenne": 0.0
+  }
+ },
+ "sensibilite": {
+  "semantic_weight": {
+   "valeurs": [
+    0.0,
+    0.2,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "dev_mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "test_mrr": [
+    0.958,
+    0.958,
+    0.979,
+    0.958,
+    0.958,
+    0.958,
+    0.958,
+    0.938,
+    0.938
+   ],
+   "test_top1": [
+    0.917,
+    0.917,
+    0.958,
+    0.917,
+    0.917,
+    0.917,
+    0.917,
+    0.875,
+    0.875
+   ]
+  },
+  "coverage_weight": {
+   "valeurs": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "dev_mrr": [
+    0.861,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "test_mrr": [
+    0.896,
+    0.958,
+    0.958,
+    0.958,
+    0.979,
+    0.958,
+    0.938,
+    0.917
+   ],
+   "test_top1": [
+    0.792,
+    0.917,
+    0.917,
+    0.917,
+    0.958,
+    0.917,
+    0.875,
+    0.833
+   ]
+  },
+  "core_weight": {
+   "valeurs": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "dev_mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "test_mrr": [
+    0.917,
+    0.958,
+    0.958,
+    0.958,
+    0.958
+   ],
+   "test_top1": [
+    0.833,
+    0.917,
+    0.917,
+    0.917,
+    0.917
+   ]
+  }
+ },
+ "seuils_competences": [
+  {
+   "seuil": 0.2,
+   "positives au-dessus": 0.525,
+   "négatives au-dessus": 0.044,
+   "précision": 0.236
+  },
+  {
+   "seuil": 0.3,
+   "positives au-dessus": 0.45,
+   "négatives au-dessus": 0.019,
+   "précision": 0.375
+  },
+  {
+   "seuil": 0.35,
+   "positives au-dessus": 0.383,
+   "négatives au-dessus": 0.013,
+   "précision": 0.434
+  },
+  {
+   "seuil": 0.45,
+   "positives au-dessus": 0.208,
+   "négatives au-dessus": 0.004,
+   "précision": 0.556
+  },
+  {
+   "seuil": 0.5,
+   "positives au-dessus": 0.167,
+   "négatives au-dessus": 0.002,
+   "précision": 0.645
+  },
+  {
+   "seuil": 0.6,
+   "positives au-dessus": 0.108,
+   "négatives au-dessus": 0.001,
+   "précision": 0.765
+  }
+ ],
+ "seuils_metiers": {
+  "dev": {
+   "attendu_min": 0.4951269320382012,
+   "attendu_mediane": 0.6903986111029765,
+   "non_pertinents_mediane": 0.19555820624970155,
+   "non_pertinents_p90": 0.35934944515581485,
+   "non_pertinents_sous_040": 0.9351851851851852,
+   "attendu_sous_040": 0.0
+  },
+  "test": {
+   "attendu_min": 0.5468327077229818,
+   "attendu_mediane": 0.6502597110886008,
+   "non_pertinents_mediane": 0.17723452121989358,
+   "non_pertinents_p90": 0.3544033402395837,
+   "non_pertinents_sous_040": 0.9583333333333334,
+   "attendu_sous_040": 0.0
+  }
+ },
+ "detail_test": [
+  {
+   "profil": "Léa — reconversion marketing (FR)",
+   "attendu": "J01",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Analyst, Consultant BI / Analyste décisionnel, Data Engineer",
+   "score_attendu": 0.623
+  },
+  {
+   "profil": "Ben — e-commerce analyst (EN)",
+   "attendu": "J01",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Analyst, Consultant BI / Analyste décisionnel, Data Engineer",
+   "score_attendu": 0.657
+  },
+  {
+   "profil": "Pauline — consultante décisionnel (FR)",
+   "attendu": "J02",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Consultant BI / Analyste décisionnel, Data Analyst, Chef de projet Data / IA",
+   "score_attendu": 0.592
+  },
+  {
+   "profil": "Karim — développeur BI bancaire (FR)",
+   "attendu": "J02",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Consultant BI / Analyste décisionnel, Data Analyst, Data Engineer",
+   "score_attendu": 0.608
+  },
+  {
+   "profil": "Manon — data scientist assurance (FR)",
+   "attendu": "J03",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Scientist, Data Analyst, Machine Learning Engineer",
+   "score_attendu": 0.681
+  },
+  {
+   "profil": "Alex — predictive modelling (EN)",
+   "attendu": "J03",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Scientist, Machine Learning Engineer, Data Analyst",
+   "score_attendu": 0.772
+  },
+  {
+   "profil": "Romain — ingénieur ML (FR)",
+   "attendu": "J04",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Machine Learning Engineer, Ingénieur MLOps, Data Scientist",
+   "score_attendu": 0.712
+  },
+  {
+   "profil": "Sam — ML platform (EN)",
+   "attendu": "J04",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Machine Learning Engineer, Ingénieur MLOps, Data Scientist",
+   "score_attendu": 0.66
+  },
+  {
+   "profil": "Clara — textes juridiques (FR)",
+   "attendu": "J05",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur NLP, Ingénieur IA générative / LLM, Chercheur en IA (Research Scientist)",
+   "score_attendu": 0.633
+  },
+  {
+   "profil": "Omar — sentiment analysis (EN)",
+   "attendu": "J05",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur NLP, Ingénieur IA générative / LLM, Data Scientist",
+   "score_attendu": 0.62
+  },
+  {
+   "profil": "Inès — assistant documentaire (FR)",
+   "attendu": "J06",
+   "rang": 2,
+   "tolerant": true,
+   "top3": "Ingénieur NLP, Ingénieur IA générative / LLM, Chef de projet Data / IA",
+   "score_attendu": 0.603
+  },
+  {
+   "profil": "Tom — LLM agents (EN)",
+   "attendu": "J06",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur IA générative / LLM, Chef de projet Data / IA, Machine Learning Engineer",
+   "score_attendu": 0.566
+  },
+  {
+   "profil": "Hugo — contrôle qualité visuel (FR)",
+   "attendu": "J07",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur Computer Vision, Chercheur en IA (Research Scientist), Machine Learning Engineer",
+   "score_attendu": 0.637
+  },
+  {
+   "profil": "Lina — medical imaging (EN)",
+   "attendu": "J07",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur Computer Vision, Data Scientist, Chercheur en IA (Research Scientist)",
+   "score_attendu": 0.671
+  },
+  {
+   "profil": "Nathan — plateforme de données (FR)",
+   "attendu": "J08",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Engineer, Data Analyst, Consultant BI / Analyste décisionnel",
+   "score_attendu": 0.704
+  },
+  {
+   "profil": "Eva — data pipelines (EN)",
+   "attendu": "J08",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Data Engineer, Consultant BI / Analyste décisionnel, Data Analyst",
+   "score_attendu": 0.795
+  },
+  {
+   "profil": "Julien — industrialisation des modèles (FR)",
+   "attendu": "J09",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur MLOps, Machine Learning Engineer, Chef de projet Data / IA",
+   "score_attendu": 0.692
+  },
+  {
+   "profil": "Priya — MLOps (EN)",
+   "attendu": "J09",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Ingénieur MLOps, Machine Learning Engineer, Data Engineer",
+   "score_attendu": 0.837
+  },
+  {
+   "profil": "Claire — biostatisticienne (FR)",
+   "attendu": "J10",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Statisticien / Biostatisticien, Data Scientist, Data Analyst",
+   "score_attendu": 0.646
+  },
+  {
+   "profil": "Daniel — experimentation (EN)",
+   "attendu": "J10",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Statisticien / Biostatisticien, Data Analyst, Data Scientist",
+   "score_attendu": 0.758
+  },
+  {
+   "profil": "Léo — doctorant en apprentissage (FR)",
+   "attendu": "J11",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Chercheur en IA (Research Scientist), Ingénieur Computer Vision, Machine Learning Engineer",
+   "score_attendu": 0.64
+  },
+  {
+   "profil": "Mia — research scientist (EN)",
+   "attendu": "J11",
+   "rang": 2,
+   "tolerant": false,
+   "top3": "Ingénieur Computer Vision, Chercheur en IA (Research Scientist), Machine Learning Engineer",
+   "score_attendu": 0.547
+  },
+  {
+   "profil": "Sophie — cheffe de projet data (FR)",
+   "attendu": "J12",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Chef de projet Data / IA, Consultant BI / Analyste décisionnel, Data Engineer",
+   "score_attendu": 0.655
+  },
+  {
+   "profil": "David — product owner data (EN)",
+   "attendu": "J12",
+   "rang": 1,
+   "tolerant": true,
+   "top3": "Chef de projet Data / IA, Consultant BI / Analyste décisionnel, Data Analyst",
+   "score_attendu": 0.621
+  }
+ ]
+}

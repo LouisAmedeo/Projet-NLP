@@ -1,0 +1,21 @@
+competency_id,lang,sentence
+C02,fr,Je n'ai jamais écrit de requête SQL.
+C03,fr,Je n'ai jamais conçu de tableau de bord.
+C11,fr,Je n'ai jamais entraîné de modèle de classification.
+C17,fr,Je ne connais pas PyTorch ni TensorFlow.
+C18,fr,Je n'ai aucune expérience en vision par ordinateur.
+C21,fr,Je n'ai jamais fait de prétraitement de texte ni de tokenisation.
+C23,fr,Je n'ai pas encore utilisé de modèles Transformers comme BERT.
+C25,fr,Je n'ai jamais construit de chatbot ni de système RAG.
+C26,fr,Je n'ai jamais mis en place de pipeline ETL avec Airflow.
+C27,fr,Je n'ai jamais travaillé avec Spark ou Hadoop.
+C31,fr,Je n'ai jamais déployé de modèle en production derrière une API.
+C32,fr,Je ne maîtrise pas Docker ni Kubernetes.
+C33,fr,Je n'ai jamais utilisé MLflow pour suivre mes expériences.
+C34,fr,"Pas encore d'expérience sur AWS, Azure ou Google Cloud."
+C36,fr,Je n'ai jamais géré de projet en méthode agile.
+C02,en,I have never written SQL queries.
+C09,en,I have no experience with time series forecasting.
+C17,en,I don't know PyTorch or TensorFlow.
+C29,en,I have never used MongoDB or any NoSQL database.
+C40,en,I have not worked on AI ethics or bias detection.

@@ -15,3 +15,7 @@ data/responses/
 
 # Vecteurs fastText téléchargés (scripts/download_fasttext.py)
 data/models/
+
+# Mesure de couverture (pytest --cov)
+.coverage
+htmlcov/
