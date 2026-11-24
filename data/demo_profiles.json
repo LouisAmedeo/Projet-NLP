@@ -1,0 +1,242 @@
+[
+  {
+    "label": "Camille — analyste en retail",
+    "expected_job": "J01",
+    "responses": {
+      "respondent": "Camille",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": ["B01", "B08"],
+      "likert": {"B01": 4, "B02": 3, "B03": 2, "B04": 1, "B05": 1, "B06": 2, "B07": 1, "B08": 3},
+      "guided": {"g_dashboard": true, "g_stats_test": true},
+      "tools": ["SQL", "Excel", "Power BI", "Python"],
+      "open_answers": {
+        "q_experience": "Chez une enseigne de prêt-à-porter, je récupérais chaque semaine les ventes des magasins dans la base de données de l'entreprise. Je corrigeais les fichiers fournisseurs pleins d'erreurs et de lignes en double avant de les exploiter.",
+        "q_projects": "J'ai mis en place un suivi visuel des ventes par région que la direction consulte chaque lundi. J'ai aussi étudié pourquoi le panier moyen baissait dans certaines boutiques et proposé des actions concrètes.",
+        "q_tools": "J'écris des requêtes pour croiser les tables clients et commandes, et j'utilise Power BI pour les rapports. Un peu de Python pour automatiser des fichiers.",
+        "q_soft": "Je présente mes résultats aux responsables de magasins avec des graphiques simples, sans jargon.",
+        "q_aspiration": "J'aimerais aider les équipes commerciales à prendre de meilleures décisions grâce aux chiffres."
+      }
+    }
+  },
+  {
+    "label": "Hugo — ingénieur flux de données",
+    "expected_job": "J08",
+    "responses": {
+      "respondent": "Hugo",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": ["B06", "B07"],
+      "likert": {"B01": 3, "B02": 2, "B03": 2, "B04": 1, "B05": 1, "B06": 5, "B07": 4, "B08": 3},
+      "guided": {"g_pipeline": true},
+      "tools": ["SQL", "Spark", "Airflow", "Kafka", "AWS / Azure / GCP", "Git"],
+      "open_answers": {
+        "q_experience": "Dans une fintech, j'ai automatisé l'alimentation quotidienne de notre plateforme analytique à partir d'une dizaine de sources : API, fichiers et bases de production. J'ai migré des traitements qui duraient des heures vers un cluster Spark.",
+        "q_projects": "J'ai conçu le modèle en étoile de notre entrepôt pour que les analystes puissent interroger facilement les transactions. J'ai aussi mis en place des contrôles automatiques sur les données entrantes pour détecter les anomalies.",
+        "q_tools": "Airflow pour planifier les tâches, Kafka pour les événements en temps réel, du SQL partout et le cloud AWS pour le stockage.",
+        "q_soft": "Je travaille avec les analystes et les data scientists pour comprendre de quelles données ils ont besoin.",
+        "q_aspiration": "Je veux construire des architectures de données robustes qui passent à l'échelle."
+      }
+    }
+  },
+  {
+    "label": "Sarah — NLP sur avis clients",
+    "expected_job": "J05",
+    "responses": {
+      "respondent": "Sarah",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "Moins d'un an (stages)",
+      "interest_blocks": ["B05"],
+      "likert": {"B01": 3, "B02": 3, "B03": 4, "B04": 3, "B05": 5, "B06": 2, "B07": 2, "B08": 3},
+      "guided": {"g_tokenization": true, "g_supervised": true, "g_finetuning": true},
+      "tools": ["Python", "spaCy / NLTK", "Hugging Face Transformers", "scikit-learn"],
+      "open_answers": {
+        "q_experience": "Pendant mon stage, j'ai construit un outil qui classe automatiquement les commentaires des clients selon qu'ils sont positifs ou négatifs, à partir d'un modèle CamemBERT que j'ai adapté à nos données.",
+        "q_projects": "J'ai développé un moteur qui retrouve les questions déjà posées sur un forum même quand elles sont formulées différemment, en comparant le sens des phrases. Avant ça, je nettoyais et découpais les textes en mots, avec suppression des mots vides.",
+        "q_tools": "Python, spaCy pour l'analyse des phrases, la librairie Hugging Face, et des représentations comme Word2Vec pour mes premiers essais.",
+        "q_soft": "J'explique mes résultats avec des exemples concrets de textes bien ou mal classés.",
+        "q_aspiration": "J'aimerais travailler sur la compréhension automatique du langage et l'extraction d'information dans des documents."
+      }
+    }
+  },
+  {
+    "label": "Yanis — vision industrielle",
+    "expected_job": "J07",
+    "responses": {
+      "respondent": "Yanis",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": ["B04"],
+      "likert": {"B01": 2, "B02": 3, "B03": 3, "B04": 5, "B05": 1, "B06": 1, "B07": 2, "B08": 2},
+      "guided": {"g_supervised": true, "g_finetuning": true},
+      "tools": ["Python", "PyTorch", "OpenCV"],
+      "open_answers": {
+        "q_experience": "Dans une usine automobile, j'ai développé un système qui repère les rayures et les défauts sur les pièces à partir des photos prises sur la chaîne de production.",
+        "q_projects": "J'ai entraîné sur carte graphique un réseau convolutif qui localise les piétons dans des vidéos, en partant d'un modèle déjà entraîné sur ImageNet que j'ai réadapté.",
+        "q_tools": "PyTorch pour l'entraînement, OpenCV pour manipuler les images.",
+        "q_soft": "Je travaille en binôme avec les techniciens qualité.",
+        "q_aspiration": "Je veux continuer à faire comprendre les images et les vidéos aux machines."
+      }
+    }
+  },
+  {
+    "label": "Inès — industrialisation des modèles",
+    "expected_job": "J09",
+    "responses": {
+      "respondent": "Inès",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": ["B07"],
+      "likert": {"B01": 2, "B02": 2, "B03": 3, "B04": 2, "B05": 1, "B06": 3, "B07": 5, "B08": 3},
+      "guided": {"g_deployment": true, "g_pipeline": true},
+      "tools": ["Docker", "Kubernetes", "MLflow", "FastAPI / Flask", "AWS / Azure / GCP", "Git"],
+      "open_answers": {
+        "q_experience": "J'ai mis à disposition les modèles des data scientists sous forme de services web, empaquetés dans des conteneurs et orchestrés sur un cluster.",
+        "q_projects": "J'ai automatisé toute la chaîne : à chaque modification du code, les tests s'exécutent et une nouvelle version est livrée sans intervention. J'ai aussi mis en place des alertes quand les données reçues en production changent trop par rapport à l'entraînement.",
+        "q_tools": "Docker, Kubernetes, MLflow pour historiser les expériences, GitLab CI et Azure.",
+        "q_soft": "Je fais le lien entre les équipes data science et les équipes infrastructure.",
+        "q_aspiration": "J'aimerais rendre fiable le passage des prototypes à la production."
+      }
+    }
+  },
+  {
+    "label": "Thomas — modèles prédictifs",
+    "expected_job": "J03",
+    "responses": {
+      "respondent": "Thomas",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": ["B03", "B02"],
+      "likert": {"B01": 4, "B02": 4, "B03": 4, "B04": 3, "B05": 2, "B06": 2, "B07": 2, "B08": 3},
+      "guided": {"g_supervised": true, "g_stats_test": true},
+      "tools": ["Python", "pandas / NumPy", "scikit-learn", "XGBoost / LightGBM", "SQL"],
+      "open_answers": {
+        "q_experience": "Chez un opérateur télécom, j'ai prédit quels abonnés risquaient de résilier leur contrat, ce qui a permis de cibler les campagnes de fidélisation.",
+        "q_projects": "J'ai créé de nouvelles variables à partir de l'historique de consommation, comparé plusieurs algorithmes et choisi le meilleur avec une validation croisée et la courbe ROC. J'ai aussi regroupé les clients en segments homogènes.",
+        "q_tools": "Python, pandas, scikit-learn et LightGBM ; un peu de SQL pour extraire les données.",
+        "q_soft": "J'explique aux équipes marketing ce que le modèle apporte et ses limites.",
+        "q_aspiration": "Je veux résoudre des problèmes métier en construisant des modèles prédictifs."
+      }
+    }
+  },
+  {
+    "label": "Julie — coordination de projets data",
+    "expected_job": "J12",
+    "responses": {
+      "respondent": "Julie",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "Plus de 5 ans",
+      "interest_blocks": ["B08"],
+      "likert": {"B01": 3, "B02": 2, "B03": 2, "B04": 1, "B05": 2, "B06": 2, "B07": 1, "B08": 5},
+      "guided": {"g_project_lead": true, "g_dashboard": true},
+      "tools": ["Jira / Trello", "Excel", "Power BI"],
+      "open_answers": {
+        "q_experience": "J'ai coordonné une équipe de six personnes pour lancer un outil de prévision des stocks : découpage en sprints, réunions quotidiennes, arbitrage des priorités avec le client.",
+        "q_projects": "J'ai mené des ateliers avec les utilisateurs pour comprendre leurs attentes et rédiger les spécifications. J'ai veillé à ce que le modèle ne discrimine pas certaines catégories de clients.",
+        "q_tools": "Jira pour le suivi, Excel et Power BI pour le reporting.",
+        "q_soft": "J'adapte mon discours aux directions et j'aime faire monter en compétences les juniors de l'équipe.",
+        "q_aspiration": "Je souhaite piloter des projets d'intelligence artificielle et faire le lien entre technique et métier."
+      }
+    }
+  },
+  {
+    "label": "Mehdi — études cliniques",
+    "expected_job": "J10",
+    "responses": {
+      "respondent": "Mehdi",
+      "education": "Doctorat",
+      "experience": "1 à 3 ans",
+      "interest_blocks": ["B02"],
+      "likert": {"B01": 3, "B02": 5, "B03": 3, "B04": 1, "B05": 1, "B06": 1, "B07": 1, "B08": 3},
+      "guided": {"g_stats_test": true},
+      "tools": ["R", "Excel"],
+      "open_answers": {
+        "q_experience": "Dans un laboratoire pharmaceutique, j'ai défini la taille d'échantillon et le plan d'analyse d'un essai clinique, puis vérifié si l'effet du traitement était significatif.",
+        "q_projects": "J'ai construit des modèles bayésiens pour estimer la probabilité de rechute des patients et des régressions logistiques sur les facteurs de risque.",
+        "q_tools": "Principalement R, un peu de SAS.",
+        "q_soft": "Je rédige des rapports statistiques pour les médecins.",
+        "q_aspiration": "Je veux appliquer des méthodes statistiques rigoureuses à la recherche en santé."
+      }
+    }
+  },
+  {
+    "label": "Nadia — décisionnel",
+    "expected_job": "J02",
+    "responses": {
+      "respondent": "Nadia",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "3 à 5 ans",
+      "interest_blocks": ["B01", "B06"],
+      "likert": {"B01": 5, "B02": 2, "B03": 1, "B04": 1, "B05": 1, "B06": 4, "B07": 2, "B08": 4},
+      "guided": {"g_dashboard": true, "g_pipeline": true},
+      "tools": ["SQL", "Power BI", "Tableau", "dbt"],
+      "open_answers": {
+        "q_experience": "En cabinet de conseil, j'ai accompagné des directions financières dans la mise en place de leur pilotage : recueil des attentes, conception des tables de faits et de dimensions, puis restitution.",
+        "q_projects": "J'ai refondu le reporting d'un groupe industriel : une seule source de vérité alimentée chaque nuit et des rapports Tableau consultés par les managers.",
+        "q_tools": "SQL avancé, dbt, Power BI et Tableau.",
+        "q_soft": "Je traduis les questions des contrôleurs de gestion en indicateurs clairs.",
+        "q_aspiration": "J'aimerais aider les directions à piloter leur activité avec des outils décisionnels fiables."
+      }
+    }
+  },
+  {
+    "label": "Lucas — assistants conversationnels",
+    "expected_job": "J06",
+    "responses": {
+      "respondent": "Lucas",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "Moins d'un an (stages)",
+      "interest_blocks": ["B05", "B07"],
+      "likert": {"B01": 2, "B02": 2, "B03": 3, "B04": 3, "B05": 5, "B06": 2, "B07": 3, "B08": 3},
+      "guided": {"g_finetuning": true, "g_deployment": true},
+      "tools": ["Python", "LangChain / LlamaIndex", "Hugging Face Transformers", "FastAPI / Flask"],
+      "open_answers": {
+        "q_experience": "J'ai réalisé un assistant qui répond aux questions des employés en allant chercher les passages pertinents dans la documentation interne avant de rédiger sa réponse avec GPT.",
+        "q_projects": "J'ai travaillé la formulation des instructions données au modèle pour limiter les hallucinations, et j'ai construit un agent capable d'appeler des outils externes.",
+        "q_tools": "LangChain, une base vectorielle, l'API d'OpenAI et des modèles open source servis derrière FastAPI.",
+        "q_soft": "Je fais des démonstrations régulières aux équipes métier pour recueillir leurs retours.",
+        "q_aspiration": "Je veux concevoir des applications de génération de texte utiles et responsables."
+      }
+    }
+  },
+  {
+    "label": "Élise — recherche en apprentissage profond",
+    "expected_job": "J11",
+    "responses": {
+      "respondent": "Élise",
+      "education": "Doctorat",
+      "experience": "3 à 5 ans",
+      "interest_blocks": ["B04", "B02"],
+      "likert": {"B01": 2, "B02": 5, "B03": 4, "B04": 5, "B05": 3, "B06": 1, "B07": 2, "B08": 3},
+      "guided": {"g_supervised": true, "g_finetuning": true},
+      "tools": ["Python", "PyTorch"],
+      "open_answers": {
+        "q_experience": "Pendant ma thèse, j'ai proposé une nouvelle architecture de réseau profond plus économe en mémoire, publiée dans une conférence internationale.",
+        "q_projects": "Je reproduis régulièrement les résultats de papiers récents et j'ai étudié la convergence de différents optimiseurs du point de vue mathématique.",
+        "q_tools": "PyTorch sur des grappes de GPU, LaTeX pour la rédaction.",
+        "q_soft": "J'encadre des stagiaires et je présente mes travaux en séminaire.",
+        "q_aspiration": "Je souhaite faire avancer la recherche fondamentale en intelligence artificielle."
+      }
+    }
+  },
+  {
+    "label": "Rayan — ingénierie ML",
+    "expected_job": "J04",
+    "responses": {
+      "respondent": "Rayan",
+      "education": "Bac+5 (Master / Ingénieur)",
+      "experience": "1 à 3 ans",
+      "interest_blocks": ["B03", "B07"],
+      "likert": {"B01": 3, "B02": 3, "B03": 4, "B04": 4, "B05": 2, "B06": 3, "B07": 4, "B08": 3},
+      "guided": {"g_supervised": true, "g_deployment": true},
+      "tools": ["Python", "scikit-learn", "PyTorch", "Docker", "FastAPI / Flask", "Git", "MLflow"],
+      "open_answers": {
+        "q_experience": "Dans une startup de recommandation, j'ai transformé les notebooks des data scientists en code de production propre et testé, puis exposé les modèles via une API.",
+        "q_projects": "J'ai écrit un pipeline d'entraînement reproductible qui recherche automatiquement les meilleurs hyperparamètres, mesure les performances sur un jeu de test et publie le modèle s'il est meilleur.",
+        "q_tools": "Python, scikit-learn, PyTorch, Docker, FastAPI et GitHub Actions.",
+        "q_soft": "Je fais des revues de code avec mon équipe.",
+        "q_aspiration": "Je veux industrialiser des modèles d'apprentissage automatique à grande échelle."
+      }
+    }
+  }
+]
