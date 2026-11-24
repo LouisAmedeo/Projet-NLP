@@ -117,3 +117,22 @@ Le moteur NLP reste la seule source de vérité : le LLM ne calcule aucun score,
 ```bash
 python -m pytest tests/test_llm_rag.py tests/test_llm_client.py
 ```
+
+## Application Streamlit (Antoine)
+
+```bash
+streamlit run app.py
+```
+
+- `app.py` : questionnaire en 5 étapes, puis page Résultats. Elle affiche le top 3 expliqué, des graphiques (radar, classement, carte de similarité, carte sémantique), la comparaison sémantique / lexicale et l'export des réponses.
+- **Intégration du LLM/RAG** :
+  - **explication par l'IA** : rédigée automatiquement pour le métier n°1, sur demande pour les deux suivants ;
+  - **questions/réponses** sur les métiers et les compétences, avec des suggestions ;
+  - **traçabilité** : chaque texte indique son origine (IA vérifiée, règles, référentiel), le modèle, la durée et les sources du référentiel ;
+  - **contrôle de l'utilisateur** : un interrupteur dans la barre latérale désactive l'IA, et un avertissement s'affiche quand le LLM est une API distante (DeepSeek).
+- **Sans LLM**, l'application fonctionne à l'identique : explications à base de règles, et questions/réponses à partir du référentiel.
+- `.streamlit/config.toml` : thème et désactivation de la télémétrie.
+- Tests (`streamlit.testing`, TF-IDF et faux LLM, sans réseau) :
+```bash
+python -m pytest tests/test_app.py
+```

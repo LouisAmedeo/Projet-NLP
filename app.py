@@ -1,0 +1,576 @@
+"""SkillMatch : l'interface web, faite avec Streamlit.
+
+Pour lancer :  streamlit run app.py
+
+Les étapes : Accueil -> Profil -> Auto-évaluation -> Expérience pratique ->
+Réponses libres -> Résultats. Ce fichier ne fait pas de NLP : il récupère les
+réponses (UserResponses), les envoie au moteur skillmatch et affiche le
+résultat (AnalysisResult).
+
+Bonus IA générative (facultatif) : si un LLM répond (clé DEEPSEEK_API_KEY dans
+`.env`, ou serveur local Ollama), la page Résultats propose des explications
+rédigées par le LLM et des questions/réponses sur le référentiel (RAG). Le LLM ne
+calcule rien : les scores viennent du moteur, et tout texte est vérifié avant
+d'être affiché. Sans LLM, l'appli fonctionne à l'identique (repli à base de règles).
+
+Variables d'environnement utiles pour les tests :
+    SKILLMATCH_LLM=off        désactive la détection du LLM
+    SKILLMATCH_ENCODER=tfidf  remplace SBERT par TF-IDF (aucun modèle à charger)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from skillmatch import (  # noqa: E402
+    ScoringConfig,
+    SentenceTransformerEncoder,
+    SkillMatcher,
+    UserResponses,
+    build_tfidf_encoder,
+    load_demo_profiles,
+    load_reference,
+)
+from skillmatch import llm as llm_mod  # noqa: E402
+from skillmatch import visualization as viz  # noqa: E402
+from skillmatch.llm import GeneratedAnswer, answer_question, explain_with_llm  # noqa: E402
+from skillmatch.rag import ReferenceIndex  # noqa: E402
+from skillmatch.schemas import AnalysisResult, JobRecommendation, ReferenceData  # noqa: E402
+from skillmatch.storage import save_submission  # noqa: E402
+
+# Réglages de la page et constantes
+st.set_page_config(page_title="SkillMatch", page_icon="🧭", layout="wide")
+
+STEPS = ["Accueil", "Profil", "Auto-évaluation", "Expérience pratique", "Réponses libres", "Résultats"]
+LIKERT_LABELS = {1: "1 · Notions", 2: "2 · Débutant", 3: "3 · Intermédiaire", 4: "4 · Avancé", 5: "5 · Expert"}
+MIN_WORDS_REQUIRED = 15   # en dessous, pas assez de texte pour analyser quoi que ce soit
+MIN_WORDS_ADVISED = 60    # en dessous, on prévient que le résultat sera moins fiable
+
+# Origine d'un texte produit par le module LLM (champ GeneratedAnswer.route).
+ROUTE_LABELS = {
+    "llm": "✨ Rédigé par l'IA à partir du référentiel, puis vérifié",
+    "règles": "📐 Explication à base de règles",
+    "référentiel": "📚 Réponse construite directement à partir du référentiel (sans IA)",
+    "extractif": "📄 Passages du référentiel les plus proches (l'IA n'a pas été retenue)",
+    "refus": "🚫 Question hors du périmètre du référentiel",
+}
+SUGGESTED_QUESTIONS = [
+    "Qu'est-ce qui distingue un Data Engineer d'un ingénieur MLOps ?",
+    "Comment mesurer la qualité d'un modèle de classification ?",
+    "Quelles compétences me manquent pour mon premier métier recommandé ?",
+]
+
+st.markdown(
+    """
+    <style>
+      .block-container {padding-top: 2rem; max-width: 1200px;}
+      .sm-card {border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 1rem 1.1rem;}
+      .sm-rank {font-size: .8rem; opacity: .7; text-transform: uppercase; letter-spacing: .05em;}
+      .sm-title {font-size: 1.15rem; font-weight: 600; margin: .15rem 0 .35rem;}
+      .sm-score {font-size: 2rem; font-weight: 700;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+# Ce qu'on garde en cache (chargé une seule fois, pas à chaque clic)
+@st.cache_resource(show_spinner="Chargement du référentiel…")
+def get_reference() -> ReferenceData:
+    return load_reference()
+
+
+@st.cache_resource(show_spinner="Chargement du modèle SBERT (premier lancement : téléchargement ~470 Mo)…")
+def get_semantic_matcher() -> SkillMatcher:
+    reference = get_reference()
+    if os.environ.get("SKILLMATCH_ENCODER", "").lower() == "tfidf":   # tests : rien à télécharger
+        return SkillMatcher(reference, build_tfidf_encoder(reference))
+    return SkillMatcher(reference, SentenceTransformerEncoder())
+
+
+@st.cache_resource(show_spinner="Construction de l'index du référentiel (RAG)…")
+def get_reference_index() -> ReferenceIndex:
+    """Index RAG des passages du référentiel, encodés avec le même modèle que le moteur."""
+    return ReferenceIndex(get_reference(), get_semantic_matcher().encoder)
+
+
+def get_llm_client():
+    """Client LLM détecté une fois par session (None = pas de LLM, repli à base de règles).
+
+    Pas de cache global : chaque session voit l'état réel (clé ajoutée, serveur lancé…).
+    """
+    if "llm_client" not in st.session_state:
+        disabled = os.environ.get("SKILLMATCH_LLM", "").lower() in {"off", "0", "false", "non"}
+        st.session_state.llm_client = None if disabled else llm_mod.detect_llm()
+    return st.session_state.llm_client
+
+
+@st.cache_resource(show_spinner=False)
+def get_lexical_matcher() -> SkillMatcher:
+    reference = get_reference()
+    return SkillMatcher(reference, build_tfidf_encoder(reference))
+
+
+@st.cache_data(show_spinner=False)
+def get_demo_profiles() -> list[dict]:
+    return [{"label": p["label"], "expected_job": p["expected_job"], "responses": p["responses"].to_dict()}
+            for p in load_demo_profiles()]
+
+
+# Mémoire de la session (étape en cours, réponses)
+def init_state() -> None:
+    st.session_state.setdefault("step", 0)
+    st.session_state.setdefault("answers", UserResponses().to_dict())
+    st.session_state.setdefault("saved_path", None)
+
+
+def go_to(step: int) -> None:
+    st.session_state.step = step
+    st.rerun()
+
+
+def answers() -> dict:
+    return st.session_state.answers
+
+
+def update_answers(**fields) -> None:
+    st.session_state.answers = {**st.session_state.answers, **fields}
+
+
+# Barre latérale : progression, réglages du scoring et état du LLM
+def render_llm_status():
+    """Encadré « Assistant IA » : état du LLM, avertissement de confidentialité, interrupteur.
+
+    Renvoie le client à utiliser, ou None si aucun LLM ou si l'utilisateur l'a désactivé.
+    """
+    st.markdown("**🤖 Assistant IA** *(bonus)*")
+    client = get_llm_client()
+    if client is None:
+        st.caption("Aucun LLM détecté : les explications sont produites par des règles. "
+                   "Pour l'activer, ajoutez `DEEPSEEK_API_KEY` dans `.env` ou lancez Ollama.")
+        if st.button("Détecter à nouveau", width="stretch"):
+            st.session_state.pop("llm_client", None)
+            st.rerun()
+        return None
+    st.success(f"Connecté : {client.name}")
+    if getattr(client, "is_remote", False):
+        st.caption("⚠️ API distante : vos phrases et vos scores sont envoyés au fournisseur du modèle "
+                   "lorsque vous demandez une explication ou posez une question.")
+    enabled = st.toggle("Utiliser l'IA pour les explications et les questions", value=True, key="use_llm")
+    return client if enabled else None
+
+
+def render_sidebar() -> tuple[ScoringConfig, object | None]:
+    with st.sidebar:
+        st.title("🧭 SkillMatch")
+        st.caption("Cartographie sémantique des compétences")
+        current = st.session_state.step
+        st.progress(current / (len(STEPS) - 1))
+        for i, name in enumerate(STEPS):
+            icon = "✅" if i < current else ("👉" if i == current else "▫️")
+            st.markdown(f"{icon} {name}")
+
+        st.divider()
+        with st.expander("⚙️ Paramètres du scoring", expanded=False):
+            st.caption("Réglez les poids pour étudier la sensibilité des recommandations.")
+            alpha = st.slider("α — poids du texte libre (sémantique)", 0.0, 1.0, 0.7, 0.05,
+                              help="S_c = α·sémantique + (1-α)·déclaratif")
+            beta = st.slider("β — poids de la couverture des compétences", 0.0, 1.0, 0.8, 0.05,
+                             help="Score = β·couverture + (1-β)·affinité d'intérêt")
+            lam = st.slider("λ — poids des indices explicites", 0.0, 1.0, 0.5, 0.05,
+                            help="déclaratif = λ·(outil/question guidée) + (1-λ)·Likert")
+        st.divider()
+        client = render_llm_status()
+        st.divider()
+        if st.button("🔄 Recommencer", width="stretch"):
+            st.session_state.clear()
+            st.rerun()
+    config = replace(ScoringConfig(), semantic_weight=alpha, coverage_weight=beta, explicit_weight=lam)
+    return config, client
+
+
+# Étape 0 : Accueil
+def render_home() -> None:
+    st.title("Quel métier de la Data & de l'IA vous correspond ?")
+    st.write(
+        "Décrivez votre parcours **avec vos propres mots**. SkillMatch analyse le *sens* de vos "
+        "réponses avec un modèle de langue (SBERT), les compare à un référentiel de "
+        f"{len(get_reference().competencies)} compétences et {len(get_reference().jobs)} métiers, "
+        "puis vous recommande les 3 profils les plus adaptés, avec une explication."
+    )
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown("**1. Questionnaire**  \nProfil, auto-évaluation, questions guidées, texte libre.")
+    c2.markdown("**2. Embeddings**  \nChaque phrase est encodée en vecteur sémantique.")
+    c3.markdown("**3. Similarité**  \nCosinus entre vos phrases et chaque compétence.")
+    c4.markdown("**4. Recommandation**  \nCouverture pondérée par métier, top 3 expliqué.")
+
+    st.divider()
+    left, right = st.columns([1, 1])
+    with left:
+        st.subheader("Démarrer")
+        st.write("Comptez 5 à 10 minutes. Plus vos réponses libres sont détaillées, plus l'analyse est précise.")
+        if st.button("Commencer le questionnaire →", type="primary"):
+            go_to(1)
+    with right:
+        st.subheader("Mode démonstration")
+        demos = get_demo_profiles()
+        choice = st.selectbox("Profil d'exemple", range(len(demos)), format_func=lambda i: demos[i]["label"])
+        if st.button("Charger ce profil"):
+            st.session_state.answers = demos[choice]["responses"]
+            st.session_state.saved_path = None
+            go_to(4)
+    st.caption("🔒 Vos réponses sont enregistrées localement (JSON) à des fins pédagogiques. "
+               "Le pseudonyme est facultatif.")
+
+
+# Étape 1 : Profil (choix simples et multiples)
+def render_profile(reference: ReferenceData) -> None:
+    st.header("1 · Votre profil")
+    q = reference.questionnaire
+    a = answers()
+    block_ids = [b.block_id for b in reference.blocks]
+    with st.form("form_profile"):
+        respondent = st.text_input("Pseudonyme (facultatif)", value=a.get("respondent") or "")
+        education = st.selectbox("Niveau d'études", q.education_levels,
+                                 index=q.education_levels.index(a["education"])
+                                 if a.get("education") in q.education_levels else 2)
+        experience = st.radio("Expérience professionnelle en data / IA", q.experience_levels, horizontal=True,
+                              index=q.experience_levels.index(a["experience"])
+                              if a.get("experience") in q.experience_levels else 0)
+        interest_blocks = st.multiselect(
+            "Domaines qui vous intéressent (plusieurs choix possibles)", block_ids,
+            default=[b for b in a.get("interest_blocks", []) if b in block_ids],
+            format_func=lambda b: reference.block(b).name,
+        )
+        back, nxt = st.columns([1, 1])
+        go_back = back.form_submit_button("← Retour")
+        go_next = nxt.form_submit_button("Suivant →", type="primary")
+    if go_back or go_next:
+        update_answers(respondent=respondent.strip() or None, education=education,
+                       experience=experience, interest_blocks=interest_blocks)
+        go_to(0 if go_back else 2)
+
+
+# Étape 2 : Auto-évaluation (échelles de Likert)
+def render_likert(reference: ReferenceData) -> None:
+    st.header("2 · Auto-évaluation")
+    st.write("Évaluez votre niveau dans chaque domaine, de 1 (notions) à 5 (expert).")
+    a = answers()
+    with st.form("form_likert"):
+        values: dict[str, int] = {}
+        cols = st.columns(2)
+        for i, block in enumerate(reference.blocks):
+            with cols[i % 2]:
+                values[block.block_id] = st.select_slider(
+                    block.name, options=list(LIKERT_LABELS), format_func=LIKERT_LABELS.get,
+                    value=int(a.get("likert", {}).get(block.block_id, 1)), help=block.description,
+                )
+        back, nxt = st.columns([1, 1])
+        go_back = back.form_submit_button("← Retour")
+        go_next = nxt.form_submit_button("Suivant →", type="primary")
+    if go_back or go_next:
+        update_answers(likert=values)
+        go_to(1 if go_back else 3)
+
+
+# Étape 3 : Questions oui/non et outils (cases à cocher)
+def render_practice(reference: ReferenceData) -> None:
+    st.header("3 · Expérience pratique")
+    a = answers()
+    with st.form("form_practice"):
+        st.subheader("Questions guidées")
+        guided: dict[str, bool] = {}
+        for gq in reference.questionnaire.guided_questions:
+            choice = st.radio(gq.text, ["Non", "Oui"], horizontal=True, key=f"g_{gq.question_id}",
+                              index=1 if a.get("guided", {}).get(gq.question_id) else 0)
+            guided[gq.question_id] = choice == "Oui"
+
+        st.subheader("Outils et technologies utilisés")
+        selected: list[str] = []
+        cols = st.columns(3)
+        for i, tool in enumerate(reference.tools):
+            if cols[i % 3].checkbox(tool.name, value=tool.name in a.get("tools", []), key=f"t_{i}"):
+                selected.append(tool.name)
+
+        back, nxt = st.columns([1, 1])
+        go_back = back.form_submit_button("← Retour")
+        go_next = nxt.form_submit_button("Suivant →", type="primary")
+    if go_back or go_next:
+        update_answers(guided=guided, tools=selected)
+        go_to(2 if go_back else 4)
+
+
+# Étape 4 : Questions ouvertes (c'est là que se fait l'analyse sémantique)
+def render_open(reference: ReferenceData) -> None:
+    st.header("4 · Racontez votre parcours")
+    st.info("C'est **ici** que se joue l'analyse sémantique : décrivez concrètement ce que vous avez fait, "
+            "avec vos mots. Inutile d'utiliser des mots-clés : le modèle comprend les paraphrases.")
+    a = answers()
+    with st.form("form_open"):
+        texts: dict[str, str] = {}
+        for oq in reference.questionnaire.open_questions:
+            label = oq.text + ("  ✨ *(aspirations)*" if oq.purpose == "interests" else "")
+            texts[oq.question_id] = st.text_area(label, value=a.get("open_answers", {}).get(oq.question_id, ""),
+                                                 help=oq.help, height=110, key=f"o_{oq.question_id}")
+        back, nxt = st.columns([1, 1])
+        go_back = back.form_submit_button("← Retour")
+        go_next = nxt.form_submit_button("Analyser mon profil 🔍", type="primary")
+
+    if go_back:
+        update_answers(open_answers=texts)
+        go_to(3)
+    if go_next:
+        update_answers(open_answers=texts)
+        responses = UserResponses.from_dict(answers())
+        skill_qids = {q.question_id for q in reference.questionnaire.open_questions if q.purpose == "skills"}
+        n_words = responses.word_count(skill_qids)
+        # On bloque si la personne n'a pas assez écrit : sans texte, pas d'analyse sémantique.
+        if n_words < MIN_WORDS_REQUIRED:
+            st.error(f"Vos réponses libres ne contiennent que {n_words} mot(s). "
+                     f"Écrivez au moins {MIN_WORDS_REQUIRED} mots pour permettre l'analyse sémantique.")
+            return
+        if n_words < MIN_WORDS_ADVISED:
+            st.toast(f"Réponses courtes ({n_words} mots) : l'analyse sera moins précise.", icon="⚠️")
+        st.session_state.saved_path = None
+        go_to(5)
+
+
+# Étape 5 : Résultats
+def render_recommendation_card(rank: int, rec, container) -> None:
+    with container:
+        st.markdown(
+            f"""<div class="sm-card"><div class="sm-rank">Recommandation n°{rank}</div>
+            <div class="sm-title">{rec.title}</div><div class="sm-score">{rec.score:.0%}</div>
+            <div>{rec.level}</div></div>""",
+            unsafe_allow_html=True,
+        )
+        st.progress(min(max(rec.score, 0.0), 1.0))
+
+
+def lexical_comparison_table(result: AnalysisResult, lexical: AnalysisResult,
+                             reference: ReferenceData) -> pd.DataFrame:
+    """Pour chaque phrase, on compare la compétence trouvée par SBERT et celle trouvée par TF-IDF."""
+    rows = []
+    comp_ids = [c.competency_id for c in reference.competencies]
+    for i, ev in enumerate(result.evidence):
+        s_idx = int(result.similarity_matrix[i].argmax())
+        l_row = lexical.similarity_matrix[i]
+        l_idx = int(l_row.argmax())
+        rows.append({
+            "Votre phrase": ev.text,
+            "SBERT → compétence": reference.competency(comp_ids[s_idx]).name,
+            "cos SBERT": round(float(result.similarity_matrix[i, s_idx]), 2),
+            "TF-IDF → compétence": reference.competency(comp_ids[l_idx]).name if l_row.max() > 0 else "— (aucun mot commun)",
+            "cos TF-IDF": round(float(l_row.max()), 2),
+        })
+    return pd.DataFrame(rows)
+
+
+def analysis_signature(responses: UserResponses, config: ScoringConfig) -> str:
+    """Empreinte des réponses + réglages : une explication IA n'est demandée qu'une fois par analyse."""
+    payload = json.dumps({"r": responses.to_dict(), "c": config.to_dict()}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def render_generation_footer(answer: GeneratedAnswer) -> None:
+    """Traçabilité d'un texte produit par le module LLM : origine, modèle, durée, sources RAG."""
+    parts = [ROUTE_LABELS.get(answer.route, answer.route)]
+    if answer.used_llm:
+        parts.append(f"{answer.model} · {answer.seconds:.1f} s")
+    st.caption(" — ".join(parts))
+    if answer.sources:
+        st.caption("Sources du référentiel : " + " · ".join(
+            f"[{s.passage.doc_id}] {s.passage.title} ({s.score:.2f})" for s in answer.sources))
+
+
+def render_explanation(rank: int, rec: JobRecommendation, result: AnalysisResult, reference: ReferenceData,
+                       client, signature: str, container) -> None:
+    """Explication d'une recommandation : version IA vérifiée si disponible, sinon règles.
+
+    Le n°1 est rédigé automatiquement ; les suivants à la demande (un appel par clic, mis en cache).
+    """
+    with container:
+        if client is None:
+            st.markdown(rec.explanation)
+            return
+        cache = st.session_state.setdefault("llm_explanations", {})
+        key = f"{signature}:{rec.job_id}"
+        if key not in cache and (rank == 1 or st.button("✨ Explication personnalisée par l'IA",
+                                                         key=f"explain_{key}")):
+            with st.spinner(f"Rédaction par {client.name}…"):
+                cache[key] = explain_with_llm(result, rec, reference, get_reference_index(), client)
+        answer = cache.get(key)
+        if answer is None:
+            st.markdown(rec.explanation)
+            return
+        if not answer.used_llm:
+            # Texte rejeté par le vérificateur ou LLM injoignable : on le dit, puis on affiche les règles.
+            reasons = "; ".join(answer.problems) or "LLM indisponible"
+            st.warning(f"Le texte de l'IA n'a pas été retenu ({reasons}). Explication à base de règles :")
+            st.markdown(rec.explanation)
+            return
+        tab_ai, tab_rules = st.tabs(["✨ Explication IA", "📐 Explication à base de règles"])
+        with tab_ai:
+            st.markdown(answer.text)
+            render_generation_footer(answer)
+        with tab_rules:
+            st.markdown(rec.explanation)
+
+
+def render_questions(result: AnalysisResult, reference: ReferenceData, client) -> None:
+    """Questions/réponses sur les métiers et compétences (RAG), avec ou sans LLM."""
+    st.subheader("💬 Posez une question sur les métiers et les compétences")
+    st.caption("Les réponses s'appuient uniquement sur le référentiel SkillMatch et sur votre analyse. "
+               + ("Elles sont rédigées par l'IA puis vérifiées." if client else
+                  "Sans IA : réponse construite à partir du référentiel ou passages les plus proches."))
+    history = st.session_state.setdefault("qa_history", [])
+
+    cols = st.columns(len(SUGGESTED_QUESTIONS))
+    clicked = next((q for q, c in zip(SUGGESTED_QUESTIONS, cols)
+                    if c.button(q, key=f"suggest_{q}", width="stretch")), None)
+    with st.form("form_question", clear_on_submit=True):
+        typed = st.text_input("Votre question", placeholder="Ex. : Quelle différence entre Data Analyst et Data Scientist ?")
+        submitted = st.form_submit_button("Envoyer", type="primary")
+    question = clicked or (typed.strip() if submitted else "")
+    if question:
+        with st.spinner("Recherche dans le référentiel…"):
+            answer = answer_question(question, reference, get_reference_index(), client, result=result)
+        history.insert(0, (question, answer))
+
+    for question, answer in history:
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            st.markdown(answer.text)
+            render_generation_footer(answer)
+
+
+def render_results(reference: ReferenceData, config: ScoringConfig, client=None) -> None:
+    responses = UserResponses.from_dict(answers())
+    matcher = get_semantic_matcher()
+    with st.spinner("Analyse sémantique en cours…"):
+        result = matcher.analyze(responses, config)
+
+    # On sauvegarde les réponses, une seule fois par analyse.
+    if st.session_state.saved_path is None:
+        st.session_state.saved_path = str(save_submission(responses, result))
+
+    name = f", {responses.respondent}" if responses.respondent else ""
+    st.title(f"Vos résultats{name}")
+    top = result.top_recommendations
+
+    # Les chiffres importants
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Couverture globale", f"{result.global_coverage:.0%}")
+    m2.metric("Métier recommandé", top[0].title)
+    m3.metric("Compétences acquises",
+              f"{sum(s.status == 'acquise' for s in result.competency_scores.values())} / {len(result.competency_scores)}")
+    m4.metric("Phrases analysées", len(result.evidence))
+    st.info(result.profile_summary)
+
+    # Top 3
+    st.subheader("🏆 Vos 3 métiers les plus adaptés")
+    for rank, (rec, col) in enumerate(zip(top, st.columns(len(top))), start=1):
+        render_recommendation_card(rank, rec, col)
+    signature = analysis_signature(responses, config)
+    for rank, rec in enumerate(top, start=1):
+        with st.expander(f"Pourquoi « {rec.title} » ? — explication détaillée", expanded=rank == 1):
+            left, right = st.columns([1.1, 1])
+            render_explanation(rank, rec, result, reference, client, signature, left)
+            right.plotly_chart(viz.bar_job_competencies(rec, result, reference), width="stretch",
+                               key=f"jobbar_{rec.job_id}")
+
+    # Questions / réponses (bonus RAG, fonctionne aussi sans LLM)
+    render_questions(result, reference, client)
+
+    # Vue d'ensemble
+    st.subheader("📊 Vue d'ensemble")
+    c1, c2 = st.columns(2)
+    c1.plotly_chart(viz.radar_block_coverage(result, reference), width="stretch")
+    c2.plotly_chart(viz.bar_job_ranking(result, config.top_k), width="stretch")
+
+    # Montrer d'où viennent les scores
+    st.subheader("🔬 Comment ces résultats sont obtenus")
+    tabs = st.tabs(["Carte de similarité", "Carte sémantique", "Sémantique vs lexical",
+                    "Détail des compétences", "Données"])
+    with tabs[0]:
+        st.caption("Chaque case = similarité cosinus entre **une de vos phrases** et **une compétence** "
+                   "(embeddings SBERT). Le score sémantique d'une compétence est le maximum de sa colonne.")
+        st.plotly_chart(viz.similarity_heatmap(result, reference), width="stretch")
+    with tabs[1]:
+        st.caption("Projection en 2D (ACP) des embeddings : les compétences d'un même bloc se regroupent, "
+                   "et vos phrases (★) se placent près des compétences dont elles parlent.")
+        st.plotly_chart(viz.semantic_map(result, reference, matcher.competency_embeddings),
+                        width="stretch")
+    with tabs[2]:
+        lexical_matcher = get_lexical_matcher()
+        lexical = lexical_matcher.analyze(responses, config)
+        st.caption("Même moteur, même formule, mais avec une représentation **lexicale** (TF-IDF) : deux textes "
+                   "ne sont proches que s'ils partagent les mêmes mots. Les paraphrases lui échappent.")
+        st.dataframe(lexical_comparison_table(result, lexical, reference), width="stretch", hide_index=True)
+        cmp = pd.DataFrame({
+            "Rang": range(1, 6),
+            "SBERT (sémantique)": [f"{r.title} ({r.score:.0%})" for r in result.ranking[:5]],
+            "TF-IDF (lexical)": [f"{r.title} ({r.score:.0%})" for r in lexical.ranking[:5]],
+        })
+        st.dataframe(cmp, width="stretch", hide_index=True)
+    with tabs[3]:
+        rows = []
+        for comp in reference.competencies:
+            cs = result.competency_scores[comp.competency_id]
+            rows.append({
+                "Bloc": reference.block(comp.block_id).name,
+                "Compétence": comp.name,
+                "cos brut": round(cs.semantic_raw, 3),
+                "Sémantique": round(cs.semantic, 2),
+                "Déclaratif": round(cs.declared, 2),
+                "Score": round(cs.score, 2),
+                "Statut": cs.status,
+                "Phrase-preuve": cs.evidence.text if cs.evidence and cs.semantic > 0 else "",
+            })
+        st.dataframe(pd.DataFrame(rows).sort_values("Score", ascending=False),
+                     width="stretch", hide_index=True)
+    with tabs[4]:
+        payload = {"responses": responses.to_dict(), "result": result.to_dict()}
+        st.download_button("⬇️ Télécharger mes résultats (JSON)",
+                           json.dumps(payload, ensure_ascii=False, indent=2),
+                           file_name="skillmatch_resultats.json", mime="application/json")
+        st.caption(f"Soumission enregistrée : `{st.session_state.saved_path}`")
+        st.json(result.to_dict()["config"])
+
+    st.divider()
+    if st.button("← Modifier mes réponses"):
+        go_to(4)
+
+
+# Lancement de l'appli
+def main() -> None:
+    init_state()
+    reference = get_reference()
+    config, client = render_sidebar()
+    step = st.session_state.step
+    if step == 0:
+        render_home()
+    elif step == 1:
+        render_profile(reference)
+    elif step == 2:
+        render_likert(reference)
+    elif step == 3:
+        render_practice(reference)
+    elif step == 4:
+        render_open(reference)
+    else:
+        render_results(reference, config, client)
+
+
+main()

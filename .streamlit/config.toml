@@ -1,0 +1,9 @@
+# Configuration Streamlit du projet (lue automatiquement par `streamlit run app.py`)
+[client]
+toolbarMode = "minimal"      # masque le bouton « Deploy » : inutile pour une démo locale
+
+[theme]
+primaryColor = "#3B6FD4"     # même bleu que les graphiques (cohérence visuelle)
+
+[browser]
+gatherUsageStats = false     # aucune télémétrie envoyée à Streamlit
