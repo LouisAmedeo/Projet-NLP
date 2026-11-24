@@ -1,0 +1,13 @@
+job_id,title,description,core_competencies,secondary_competencies
+J01,Data Analyst,"Analyse les données de l'entreprise, construit des tableaux de bord et des indicateurs, et transforme les chiffres en recommandations concrètes pour les équipes métier.",C01;C02;C03;C05,C04;C06;C38
+J02,Consultant BI / Analyste décisionnel,"Conçoit des solutions de business intelligence : modélisation de l'entrepôt de données, reporting et tableaux de bord pour aider les directions à piloter leur activité.",C02;C03;C28;C37,C05;C26;C38
+J03,Data Scientist,"Explore les données, construit et évalue des modèles prédictifs de machine learning pour résoudre des problèmes métier et en mesurer l'impact.",C04;C06;C11;C13;C14,C01;C07;C12;C15;C38
+J04,Machine Learning Engineer,"Industrialise les modèles d'apprentissage automatique : code de production, pipelines d'entraînement, déploiement et passage à l'échelle.",C14;C15;C17;C31;C32,C11;C16;C33;C35
+J05,Ingénieur NLP,"Développe des solutions de traitement automatique du langage : classification de textes, extraction d'information, recherche sémantique et analyse de sentiments.",C21;C22;C23;C24,C04;C14;C19;C25
+J06,Ingénieur IA générative / LLM,"Conçoit des applications fondées sur les grands modèles de langage : assistants conversationnels, RAG, agents et génération de contenu, de façon fiable et responsable.",C23;C24;C25,C19;C31;C35;C40
+J07,Ingénieur Computer Vision,"Développe des modèles d'analyse d'images et de vidéos : classification, détection d'objets, segmentation, pour l'industrie, la santé ou les véhicules autonomes.",C16;C17;C18;C19,C10;C14
+J08,Data Engineer,"Construit et maintient l'infrastructure de données : pipelines d'ingestion, entrepôts et lacs de données, traitements distribués et qualité des flux.",C02;C26;C27;C28,C29;C30;C34;C35
+J09,Ingénieur MLOps,"Automatise le cycle de vie des modèles : conteneurisation, intégration et déploiement continus, suivi des expériences et monitoring en production sur le cloud.",C31;C32;C33;C34,C15;C26;C35
+J10,Statisticien / Biostatisticien,"Conçoit des protocoles d'étude et d'expérimentation, applique des méthodes statistiques rigoureuses et interprète les résultats, notamment en santé ou en marketing.",C06;C07;C08,C01;C09;C38
+J11,Chercheur en IA (Research Scientist),"Fait avancer l'état de l'art en intelligence artificielle : conçoit de nouvelles architectures, mène des expériences et publie ses travaux.",C10;C16;C17;C20,C07;C19;C23
+J12,Chef de projet Data / IA,"Pilote des projets data et IA de bout en bout : recueil des besoins, coordination des équipes, priorisation, communication avec les métiers et enjeux éthiques.",C36;C37;C38;C39,C05;C30;C40

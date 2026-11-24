@@ -1,0 +1,9 @@
+block_id,name,description,weight
+B01,Analyse de données & BI,"Préparer, interroger, analyser et restituer des données pour éclairer les décisions métier.",1.0
+B02,Statistiques & mathématiques,"Fondements statistiques, probabilistes et mathématiques de l'analyse et de la modélisation.",1.0
+B03,Machine Learning,"Concevoir, entraîner et évaluer des modèles d'apprentissage automatique classiques.",1.0
+B04,Deep Learning & vision,"Réseaux de neurones profonds, frameworks associés, vision par ordinateur et recherche.",1.0
+B05,NLP & IA générative,"Traitement automatique du langage, modèles de langue, recherche sémantique et LLM.",1.0
+B06,Data Engineering & Big Data,"Collecter, stocker, transformer et gouverner des données à grande échelle.",1.0
+B07,"MLOps, Cloud & Logiciel","Industrialiser, déployer, surveiller les modèles et appliquer les bonnes pratiques logicielles.",1.0
+B08,Gestion de projet & communication,"Piloter des projets data, comprendre le métier, communiquer et travailler en équipe.",1.0
