@@ -11,8 +11,13 @@ numpy==2.2.6
 pandas>=2.1
 
 # --- Application web & visualisation ---------------------------------------
-streamlit>=1.36
+streamlit>=1.50            # l'appli utilise des options récentes (width=...) ; testé avec 1.67
 plotly>=5.20
+
+# --- Lecture de CV ------------------------------------------------------------
+pypdf>=4.0                 # texte des CV en PDF
+pytesseract>=0.3.10        # OCR des scans/photos (facultatif) : il faut aussi le programme Tesseract
+                           #   macOS : brew install tesseract   ·   Windows : installeur UB Mannheim
 
 # --- Qualité / documentation ------------------------------------------------
 pytest>=8.0

@@ -42,6 +42,7 @@ from skillmatch import (  # noqa: E402
     load_reference,
 )
 from skillmatch import llm as llm_mod  # noqa: E402
+from skillmatch.cv_reader import CVReadError, read_cv  # noqa: E402
 from skillmatch import visualization as viz  # noqa: E402
 from skillmatch.llm import GeneratedAnswer, answer_question, explain_with_llm  # noqa: E402
 from skillmatch.rag import ReferenceIndex  # noqa: E402
@@ -215,12 +216,23 @@ def render_home() -> None:
     c4.markdown("**4. Recommandation**  \nCouverture pondérée par métier, top 3 expliqué.")
 
     st.divider()
-    left, right = st.columns([1, 1])
+    left, middle, right = st.columns(3, gap="large")
     with left:
         st.subheader("Démarrer")
         st.write("Comptez 5 à 10 minutes. Plus vos réponses libres sont détaillées, plus l'analyse est précise.")
         if st.button("Commencer le questionnaire →", type="primary"):
             go_to(1)
+    with middle:
+        st.subheader("📄 Partir de mon CV")
+        st.write("Déposez votre CV (PDF, ou photo/scan lu par OCR) : on l'analyse directement.")
+        file = st.file_uploader("Votre CV", type=CV_TYPES, key="cv_home", label_visibility="collapsed")
+        if file is not None and load_cv(file):
+            st.success(st.session_state.cv_message)
+            if st.button("Analyser mon CV →", type="primary"):
+                st.session_state.saved_path = None
+                go_to(5)
+            if st.button("Compléter avec le questionnaire"):
+                go_to(1)
     with right:
         st.subheader("Mode démonstration")
         demos = get_demo_profiles()
@@ -310,18 +322,56 @@ def render_practice(reference: ReferenceData) -> None:
         go_to(2 if go_back else 4)
 
 
+# Dépôt d'un CV : son texte part dans la question "q_cv" et passe dans le même pipeline que le reste
+CV_TYPES = ["pdf", "png", "jpg", "jpeg"]
+
+
+def load_cv(file) -> bool:
+    """Lit le CV déposé et met son texte dans la question « q_cv ». Renvoie False si ça a raté."""
+    data = file.getvalue()
+    file_id = hashlib.md5(data).hexdigest()
+    # Streamlit relance tout le script à chaque clic : on ne relit le CV que s'il a changé.
+    if st.session_state.get("cv_file_id") == file_id:
+        return True
+    try:
+        cv = read_cv(data, file.name)
+    except CVReadError as err:
+        st.error(str(err))
+        return False
+    except Exception:  # PDF abîmé, image illisible...
+        st.error("Impossible de lire ce fichier. Essayez un autre PDF ou une image plus nette.")
+        return False
+    st.session_state.cv_file_id = file_id
+    update_answers(open_answers={**answers().get("open_answers", {}), "q_cv": cv.text})
+    st.session_state.pop("o_q_cv", None)  # sinon la zone de texte garde son ancien contenu
+    how = "lu directement dans le PDF" if cv.method == "pdf" else "lu par OCR, vérifiez-le : il peut y avoir des erreurs"
+    st.session_state.cv_message = f"CV {how} ({len(cv.text.split())} mots)."
+    return True
+
+
+def render_cv_upload() -> None:
+    """Le dépôt de CV à l'étape 4, au-dessus des questions ouvertes."""
+    file = st.file_uploader("📄 Déposez votre CV (facultatif)", type=CV_TYPES, key="cv_step4",
+                            help="Le texte du CV est ajouté à vos réponses et analysé comme le reste. "
+                                 "Un scan ou une photo passe par l'OCR (Tesseract).")
+    if file is not None and load_cv(file):
+        st.success(st.session_state.cv_message + " Il est dans « Texte de votre CV » ci-dessous.")
+
+
 # Étape 4 : Questions ouvertes (c'est là que se fait l'analyse sémantique)
 def render_open(reference: ReferenceData) -> None:
     st.header("4 · Racontez votre parcours")
     st.info("C'est **ici** que se joue l'analyse sémantique : décrivez concrètement ce que vous avez fait, "
             "avec vos mots. Inutile d'utiliser des mots-clés : le modèle comprend les paraphrases.")
+    render_cv_upload()
     a = answers()
     with st.form("form_open"):
         texts: dict[str, str] = {}
         for oq in reference.questionnaire.open_questions:
             label = oq.text + ("  ✨ *(aspirations)*" if oq.purpose == "interests" else "")
             texts[oq.question_id] = st.text_area(label, value=a.get("open_answers", {}).get(oq.question_id, ""),
-                                                 help=oq.help, height=110, key=f"o_{oq.question_id}")
+                                                 help=oq.help, height=220 if oq.question_id == "q_cv" else 110,
+                                                 key=f"o_{oq.question_id}")
         back, nxt = st.columns([1, 1])
         go_back = back.form_submit_button("← Retour")
         go_next = nxt.form_submit_button("Analyser mon profil 🔍", type="primary")
