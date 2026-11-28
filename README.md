@@ -136,3 +136,10 @@ streamlit run app.py
 ```bash
 python -m pytest tests/test_app.py
 ```
+
+## Dépôt de CV (Louis)
+
+- À l'étape 4 du questionnaire, on peut déposer son CV (PDF, PNG ou JPG). Son texte remplit la question « Texte de votre CV », qu'on peut relire et corriger, puis il passe dans le même pipeline que les autres réponses (découpage en phrases, négations, SBERT, scoring).
+- `src/skillmatch/cv_reader.py` : un PDF exporté depuis Word ou Canva est lu directement avec `pypdf`. Si le PDF n'a presque pas de texte (scan) ou si c'est une photo, on passe par l'OCR avec Tesseract.
+- L'OCR est facultatif : il faut installer le programme Tesseract (`brew install tesseract` sur macOS, et `brew install tesseract-lang` pour le français). Sans lui, les PDF « texte » marchent quand même, et l'appli affiche un message clair pour les scans.
+- Tests : `pytest tests/test_cv_reader.py` (les tests OCR sont sautés si Tesseract n'est pas installé).

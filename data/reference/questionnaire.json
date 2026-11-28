@@ -3,6 +3,12 @@
   "experience_levels": ["Aucune expérience", "Moins d'un an (stages)", "1 à 3 ans", "3 à 5 ans", "Plus de 5 ans"],
   "open_questions": [
     {
+      "question_id": "q_cv",
+      "text": "Texte de votre CV (facultatif)",
+      "help": "Rempli automatiquement si vous déposez votre CV juste au-dessus. Vous pouvez le corriger ou le compléter.",
+      "purpose": "skills"
+    },
+    {
       "question_id": "q_experience",
       "text": "Décrivez vos expériences professionnelles (stages, alternance, emplois) en lien avec la data ou l'IA.",
       "help": "Missions, contexte, ce que vous avez réellement fait. Exemple : « En stage, j'ai automatisé le reporting mensuel des ventes… »",
