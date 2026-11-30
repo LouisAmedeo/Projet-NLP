@@ -14,6 +14,8 @@ SkillMatch collecte, au moyen d'un questionnaire, le parcours d'un candidat **en
 ## Organisation
 
 Une branche et une pull request par partie, relue par au moins un autre membre avant fusion dans `main`.
+
+Support de la soutenance : [`docs/presentation/SkillMatch-Soutenance.pptx`](docs/presentation/SkillMatch-Soutenance.pptx) (14 diapos, notes du présentateur incluses).
 Les instructions d'installation et d'utilisation seront complétées au fil de l'intégration.
 
 ## Données, modèles et prétraitement (Arthur)
