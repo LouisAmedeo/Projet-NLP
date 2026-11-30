@@ -54,8 +54,8 @@ Légende : **O** = obligatoire, **R** = recommandé, **B** = bonus.
 | E5.1 | Liste classée, top 3 | O | Score par métier, classement complet, top 3 mis en avant | cartes de résultats |
 | E5.2 | Score + critères + explication **à base de règles** | O | Forces (avec phrase-preuve et cosinus), lacunes, décomposition du score, affinité | `explanations.py` |
 | E6.1 | Synthèse du profil | O | Résumé par règles (blocs dominants, couverture, phrases écartées) | encadré bleu |
-| E6.2 | Visualisations (radar, barres, cartes de similarité) | O | Radar des blocs, classement des métiers, détail par métier, **carte de similarité compétences × phrases**, carte ACP | `visualization.py` |
-| E6.3 | Montrer comment les résultats découlent de l'analyse sémantique | O | Panneau « Ce que le modèle a compris », onglets Similarité / Carte ACP / vs TF-IDF / Compétences | page Résultats |
+| E6.2 | Visualisations (radar, barres, cartes de similarité) | O | Radar des blocs, classement des métiers, détail par métier, **carte de similarité compétences × phrases**, carte du sens (projection radiale des similarités) | `visualization.py` |
+| E6.3 | Montrer comment les résultats découlent de l'analyse sémantique | O | Panneau « Ce que le modèle a compris », onglets Similarité / Carte du sens / vs TF-IDF / Compétences | page Résultats |
 | L1 | Code commenté à chaque étape | O | Docstrings + commentaires d'étape dans tous les modules et scripts | `src/skillmatch/*` |
 | L2 | Documentation intégrée au notebook | O | `notebooks/SkillMatch_pipeline.ipynb`, exécuté, figures statiques | notebook |
 | L3 | Documentation PDF | R | Générée à partir de cette documentation (dépôt hors repo, cf. README) | PDF |
