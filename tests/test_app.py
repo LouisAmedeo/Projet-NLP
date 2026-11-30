@@ -45,7 +45,7 @@ def run_demo_to_results(at):
     """Accueil → profil de démonstration → analyse → page Résultats."""
     at.run()
     button(at, "Charger ce profil").click().run()
-    button(at, "Analyser mon profil 🔍").click().run()
+    button(at, "Analyser mon profil").click().run()
     assert not at.exception, at.exception
     return at
 
@@ -68,7 +68,7 @@ def test_full_demo_flow_without_llm(app_env):
     assert any("Aucun LLM détecté" in c.value for c in at.sidebar.caption)
     # Sans LLM : explication à base de règles, et aucun bouton « explication IA ».
     assert "Points forts identifiés" in all_markdown(at)
-    assert not [b for b in at.button if b.label.startswith("✨")]
+    assert not [b for b in at.button if b.label.startswith("Demander l'avis")]
 
 
 def test_question_answering_works_without_llm(app_env):
@@ -110,6 +110,18 @@ def test_llm_can_be_switched_off_in_sidebar(app_env):
     at = AppTest.from_file(APP, default_timeout=120).run()
     at.sidebar.toggle[0].set_value(False).run()
     button(at, "Charger ce profil").click().run()
-    button(at, "Analyser mon profil 🔍").click().run()
+    button(at, "Analyser mon profil").click().run()
     assert not at.exception
     assert fake.calls == 0
+
+
+def test_demo_query_param_opens_results_without_saving(app_env, tmp_path):
+    """`?demo=N` ouvre directement les résultats d'un profil de démonstration, sans l'enregistrer."""
+    app_env.setenv("SKILLMATCH_LLM", "off")
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.query_params["demo"] = "0"
+    at.run()
+    assert not at.exception
+    assert any("Vos résultats" in t.value for t in at.title)
+    assert "Votre métier le plus adapté" in all_markdown(at)        # en-tête de synthèse
+    assert list(tmp_path.iterdir()) == []                            # rien d'enregistré

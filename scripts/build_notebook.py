@@ -322,8 +322,9 @@ et une phrase réelle du candidat (P1, P2…)."""),
     code("""for i, e in enumerate(result.evidence, 1):
     print(f"P{i} : {e.text}")
 viz.similarity_heatmap(result, ref).show()"""),
-    md("""La **carte sémantique** projette les embeddings en 2D (ACP) : les compétences d'un même bloc se regroupent et
-les phrases (★) se placent près de ce dont elles parlent."""),
+    md("""La **carte du sens** place les 8 domaines sur un cercle ; chaque texte est attiré vers les domaines dont il est
+proche (cosinus avec le centre de chaque domaine, projection radiale « RadViz »). Les compétences du référentiel se
+rangent près de leur domaine ; les phrases P1, P2… montrent vers où tire le parcours de la personne."""),
     code("viz.semantic_map(result, ref, matcher.competency_embeddings).show()"),
 
     md("""## 9. Évaluation sur un jeu de test annoté

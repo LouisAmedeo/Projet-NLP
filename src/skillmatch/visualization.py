@@ -74,23 +74,51 @@ def bar_job_ranking(result: AnalysisResult, top_k: int = 3) -> go.Figure:
     return _layout(fig, height=max(320, 32 * n), title="Score d'adéquation par métier")
 
 
+ZONES = [(0, 35, "à développer", "#C9504B"), (35, 60, "partielle", "#E8A33D"), (60, 100, "acquise", "#2E9E6A")]
+
+
 def bar_job_competencies(rec: JobRecommendation, result: AnalysisResult, reference: ReferenceData) -> go.Figure:
-    """Détail d'un métier : score de chaque compétence demandée, avec une couleur selon le statut."""
+    """Détail d'un métier : score de chaque compétence demandée, lisible sans légende externe.
+
+    * compétences cœur d'abord (en gras), puis complémentaires, chacune triée par score ;
+    * la valeur est écrite au bout de chaque barre (y compris 0 %) ;
+    * les zones « à développer / partielle / acquise » sont dessinées en fond, avec leur nom :
+      la couleur d'une barre se comprend sans légende séparée.
+    """
     job = reference.job(rec.job_id)
-    comp_ids = list(job.required_competencies)
+    score = lambda c: result.competency_scores[c].score  # noqa: E731
+    core = sorted(job.core_competencies, key=score, reverse=True)
+    secondary = sorted(job.secondary_competencies, key=score, reverse=True)
+    comp_ids = core + secondary
     scores = [result.competency_scores[c] for c in comp_ids]
-    labels = [f"{'★ ' if job.is_core(c) else ''}{reference.competency(c).name}" for c in comp_ids]
-    fig = go.Figure(go.Bar(
-        x=[s.score * 100 for s in scores], y=labels, orientation="h",
-        marker_color=[STATUS_COLORS[s.status] for s in scores],
-        customdata=[[s.semantic * 100, s.declared * 100, s.status] for s in scores],
-        hovertemplate="<b>%{y}</b><br>Score : %{x:.0f} %<br>Sémantique : %{customdata[0]:.0f} %"
-                      "<br>Déclaratif : %{customdata[1]:.0f} %<br>Statut : %{customdata[2]}<extra></extra>",
+    names = [reference.competency(c).name for c in comp_ids]
+    ticks = [f"<b>{_wrap(n, 34)}</b>" if job.is_core(c) else _wrap(n, 34) for c, n in zip(comp_ids, names)]
+
+    fig = go.Figure()
+    # Fond : zones de statut (très légères) et leur nom en haut du graphique.
+    for x0, x1, label, color in ZONES:
+        fig.add_vrect(x0=x0, x1=x1, fillcolor=color, opacity=0.07, line_width=0, layer="below")
+        fig.add_annotation(x=(x0 + x1) / 2, y=1.0, yref="paper", yanchor="bottom", text=label, showarrow=False,
+                           font=dict(size=11, color=color))
+    fig.add_trace(go.Bar(
+        x=[s.score * 100 for s in scores], y=ticks, orientation="h",
+        marker=dict(color=[STATUS_COLORS[s.status] for s in scores], line=dict(width=0)),
+        text=[f"{s.score:.0%}" for s in scores], textposition="outside", cliponaxis=False,
+        textfont=dict(size=12),
+        customdata=[[n, s.semantic * 100, s.declared * 100, s.status] for n, s in zip(names, scores)],
+        hovertemplate="<b>%{customdata[0]}</b><br>Score : %{x:.0f} % (%{customdata[3]})"
+                      "<br>dont preuve dans vos phrases : %{customdata[1]:.0f} %"
+                      "<br>dont réponses déclaratives : %{customdata[2]:.0f} %<extra></extra>",
     ))
-    fig.update_yaxes(autorange="reversed")
-    fig.update_xaxes(range=[0, 100], ticksuffix=" %")
-    return _layout(fig, height=max(260, 34 * len(comp_ids) + 60),
-                   title="Compétences requises (★ = cœur)")
+    # Séparation visuelle entre compétences cœur et complémentaires.
+    if core and secondary:
+        fig.add_hline(y=len(core) - 0.5, line=dict(color="rgba(128,128,128,.45)", width=1, dash="dot"))
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=12))
+    fig.update_xaxes(range=[0, 112], tickvals=[0, 35, 60, 100], ticktext=["0 %", "35 %", "60 %", "100 %"],
+                     showgrid=False, tickfont=dict(size=11))
+    return _layout(fig, height=max(280, 38 * len(comp_ids) + 90), bargap=0.35,
+                   title="Compétences requises pour ce métier",
+                   margin=dict(l=10, r=10, t=78, b=10), plot_bgcolor="rgba(0,0,0,0)")
 
 
 def similarity_heatmap(result: AnalysisResult, reference: ReferenceData, max_competencies: int = 12) -> go.Figure:
@@ -124,37 +152,101 @@ def similarity_heatmap(result: AnalysisResult, reference: ReferenceData, max_com
                    margin=dict(l=10, r=10, t=80, b=10))
 
 
-def semantic_map(result: AnalysisResult, reference: ReferenceData, competency_embeddings: np.ndarray) -> go.Figure:
-    """Carte 2D (ACP) des compétences et des phrases de la personne.
-
-    Les compétences d'un même bloc se regroupent. En regardant où tombent les
-    phrases de la personne, on voit dans quelles zones se trouve son profil.
+def radial_positions(vectors: np.ndarray, anchors: np.ndarray, anchor_xy: np.ndarray,
+                     temperature: float = 0.05) -> np.ndarray:
+    """Projection radiale (RadViz) : chaque vecteur est placé au barycentre des ancres (domaines),
+    pondéré par softmax(cosinus / température). Plus un texte est proche d'un domaine, plus il en est près.
     """
-    from sklearn.decomposition import PCA
+    if vectors.size == 0:
+        return np.zeros((0, 2))
+    sims = vectors @ anchors.T                              # cosinus (vecteurs normalisés)
+    weights = np.exp((sims - sims.max(axis=1, keepdims=True)) / temperature)
+    weights /= weights.sum(axis=1, keepdims=True)
+    return weights @ anchor_xy
 
+
+def semantic_map(result: AnalysisResult, reference: ReferenceData, competency_embeddings: np.ndarray) -> go.Figure:
+    """Carte du sens : vers quels domaines de compétences « tirent » les phrases de la personne.
+
+    Les 8 domaines sont placés à intervalles réguliers sur un cercle. Chaque texte
+    (compétence du référentiel ou phrase de la personne) est attiré vers les domaines
+    dont il est sémantiquement proche : on calcule son cosinus avec le centre de chaque
+    domaine (moyenne des embeddings de ses compétences), puis on le place au barycentre
+    des domaines pondéré par ces similarités (projection radiale, ou « RadViz »).
+
+    Lecture : près d'un domaine = parle de ce domaine ; au centre = phrase générale ou
+    qui mélange plusieurs domaines. Contrairement à une ACP, les domaines ne se
+    chevauchent jamais et la position s'explique directement par les similarités.
+    """
+    blocks = list(reference.blocks)
+    block_index = {b.block_id: i for i, b in enumerate(blocks)}
+    color = [BLOCK_PALETTE[i % len(BLOCK_PALETTE)] for i in range(len(blocks))]
+
+    # 1. Ancres : centre sémantique de chaque domaine (normalisé), placé sur le cercle unité.
+    centroids = np.vstack([competency_embeddings[[k for k, c in enumerate(reference.competencies)
+                                                  if c.block_id == b.block_id]].mean(axis=0) for b in blocks])
+    centroids /= np.linalg.norm(centroids, axis=1, keepdims=True)
+    angles = np.pi / 2 - 2 * np.pi * np.arange(len(blocks)) / len(blocks)
+    anchor_xy = np.column_stack([np.cos(angles), np.sin(angles)])
+
+    comp_xy = radial_positions(competency_embeddings, centroids, anchor_xy)
     has_evidence = result.evidence_embeddings.shape[0] > 0
-    stacked = (np.vstack([competency_embeddings, result.evidence_embeddings])
-               if has_evidence else competency_embeddings)
-    coords = PCA(n_components=2, random_state=0).fit_transform(stacked)
-    comp_xy, user_xy = coords[: len(competency_embeddings)], coords[len(competency_embeddings):]
+    user_xy = radial_positions(result.evidence_embeddings, centroids, anchor_xy)
 
     fig = go.Figure()
-    for i, block in enumerate(reference.blocks):
-        idx = [k for k, c in enumerate(reference.competencies) if c.block_id == block.block_id]
-        fig.add_trace(go.Scatter(
-            x=comp_xy[idx, 0], y=comp_xy[idx, 1], mode="markers", name=block.name,
-            marker=dict(size=11, color=BLOCK_PALETTE[i % len(BLOCK_PALETTE)], opacity=0.85),
-            text=[reference.competencies[k].name for k in idx],
-            hovertemplate="%{text}<extra>" + block.name + "</extra>",
-        ))
+    # 2. Fond : cercle guide, rayons vers chaque domaine et nom du domaine à l'extérieur.
+    fig.add_shape(type="circle", x0=-1, x1=1, y0=-1, y1=1, line=dict(color="rgba(128,128,128,.35)", width=1),
+                  layer="below")
+    for i, block in enumerate(blocks):
+        (x, y) = anchor_xy[i]
+        fig.add_shape(type="line", x0=0, y0=0, x1=x, y1=y, layer="below",
+                      line=dict(color="rgba(128,128,128,.18)", width=1, dash="dot"))
+        # Libellé à l'extérieur, ancré du côté opposé au cercle : il ne recouvre jamais le point du domaine.
+        xanchor = "left" if x > 0.3 else ("right" if x < -0.3 else "center")
+        yanchor = "bottom" if y > 0.3 else ("top" if y < -0.3 else "middle")
+        fig.add_annotation(x=x * 1.09, y=y * 1.09, text=f"<b>{_wrap(block.name, 16)}</b>", showarrow=False,
+                           xanchor=xanchor, yanchor=yanchor, font=dict(size=12, color=color[i]))
+    fig.add_trace(go.Scatter(
+        x=anchor_xy[:, 0], y=anchor_xy[:, 1], mode="markers", showlegend=False, hoverinfo="skip",
+        marker=dict(size=16, color=color, line=dict(width=2, color="white"))))
+
+    # 3. Les 40 compétences du référentiel, discrètes (couleur de leur domaine, nom au survol).
+    fig.add_trace(go.Scatter(
+        x=comp_xy[:, 0], y=comp_xy[:, 1], mode="markers", name="Compétence du référentiel",
+        marker=dict(size=7, color=[color[block_index[c.block_id]] for c in reference.competencies], opacity=0.45),
+        text=[c.name for c in reference.competencies],
+        hovertemplate="%{text}<extra>compétence</extra>"))
+
     if has_evidence:
+        # 4. Vos phrases, numérotées comme dans la carte de similarité ; le survol donne la phrase
+        #    et la compétence qu'elle démontre le mieux (vrai cosinus).
+        best = result.similarity_matrix.argmax(axis=1)
+        best_cos = result.similarity_matrix.max(axis=1)
         fig.add_trace(go.Scatter(
-            x=user_xy[:, 0], y=user_xy[:, 1], mode="markers", name="Vos phrases",
-            marker=dict(size=13, symbol="star", color="#111", line=dict(width=1, color="white")),
-            text=[e.text for e in result.evidence],
-            hovertemplate="%{text}<extra>Votre réponse</extra>",
-        ))
-    fig.update_xaxes(showticklabels=False, title="Composante 1")
-    fig.update_yaxes(showticklabels=False, title="Composante 2")
-    return _layout(fig, height=520, title="Carte sémantique (ACP des embeddings)",
-                   legend=dict(orientation="h", y=-0.12))
+            x=user_xy[:, 0], y=user_xy[:, 1], mode="markers+text", name="Vos phrases (P1, P2…)",
+            marker=dict(size=13, color="#1F2937", line=dict(width=1.5, color="white")),
+            text=[f"P{k + 1}" for k in range(len(result.evidence))], textposition="top center",
+            textfont=dict(size=12, color="#1F2937"),
+            customdata=[[e.text, reference.competencies[j].name, c]
+                        for e, j, c in zip(result.evidence, best, best_cos)],
+            hovertemplate=("<b>%{text}</b> « %{customdata[0]} »<br>"
+                           "Compétence la plus proche : %{customdata[1]} (cosinus %{customdata[2]:.2f})"
+                           "<extra></extra>")))
+        # 5. Votre profil : position de la moyenne de vos phrases.
+        profile = radial_positions(result.evidence_embeddings.mean(axis=0, keepdims=True)
+                                   / np.linalg.norm(result.evidence_embeddings.mean(axis=0)), centroids, anchor_xy)
+        fig.add_trace(go.Scatter(
+            x=profile[:, 0], y=profile[:, 1], mode="markers", name="Votre profil",
+            marker=dict(size=22, symbol="diamond", color=ACCENT, line=dict(width=2, color="white")),
+            hovertemplate="Position moyenne de vos phrases<extra></extra>"))
+        # Étiquette déportée vers le centre du cercle (flèche) : elle ne masque pas les phrases voisines.
+        px, py = profile[0]
+        norm = max(float(np.hypot(px, py)), 1e-6)
+        fig.add_annotation(x=px, y=py, ax=-px / norm * 70, ay=py / norm * 55 + 10, text="<b>Votre profil</b>",
+                           showarrow=True, arrowhead=0, arrowcolor=ACCENT, font=dict(size=13, color=ACCENT),
+                           bgcolor="rgba(255,255,255,.85)", bordercolor=ACCENT, borderwidth=1, borderpad=3)
+
+    fig.update_xaxes(visible=False, range=[-1.7, 1.7])
+    fig.update_yaxes(visible=False, range=[-1.4, 1.4], scaleanchor="x", scaleratio=1)
+    return _layout(fig, height=700, title="Carte du sens : vers quels domaines tirent vos phrases",
+                   legend=dict(orientation="h", y=-0.02, x=0), plot_bgcolor="rgba(0,0,0,0)")
